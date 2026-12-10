@@ -140,7 +140,7 @@
   .phones{display:flex;gap:32px;justify-content:center;flex-wrap:wrap}
 
   /* field use */
-  .field-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .field-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
   .fact{border-top:2px solid var(--accent);padding-top:18px}
   .fact .mono{font-size:12px;color:var(--accent);letter-spacing:0.08em;text-transform:uppercase}
   .fact h3{font-size:18px;margin:10px 0 8px}
@@ -166,7 +166,7 @@
   .ticks p{font-size:15px}
 
   /* pricing */
-  .price-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+  .price-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
   .price{background:var(--surface);border:1px solid var(--hairline);border-radius:var(--r-card);padding:28px}
   .price .n{font:500 13px/1 var(--mono);color:var(--accent);margin-bottom:14px;display:block}
   .price h3{font-size:19px;margin-bottom:8px}
@@ -227,6 +227,7 @@
     <a class="brand" href="#top"><img src="assets/tvm-app-icon-small.svg" alt=""><span><b>Tasman Vessel Management</b><small>Powered by blnk</small></span></a>
     <div class="nav-links" id="nav-links">
       <a href="#modules">Modules</a>
+      <a href="#setup">Setup</a>
       <a href="#app">The app</a>
       <a href="#records">Records</a>
       <a href="#pricing">Pricing</a>
@@ -244,7 +245,7 @@
     <div>
       <span class="kicker">Powered by blnk · Taking pilot operators</span>
       <h1>Vessels, crew and compliance in one app. <em>Pay for the parts you use.</em></h1>
-      <p class="lede">Log trips, faults and maintenance on the boat. Keep people, certificates and inductions current. Report a hazard from the deck. Start with the core and add a module when your operation needs it.</p>
+      <p class="lede">Log trips, faults and maintenance on the boat. Keep people, certificates and inductions current. Report a hazard from the deck. We set it up with you to match what you already do, so it's simple enough for crew who've never used a phone.</p>
       <div class="ctas">
         <a class="btn btn-primary" href="#contact">Register your interest</a>
         <a class="btn btn-secondary" href="#modules">See the modules</a>
@@ -252,7 +253,7 @@
       <div class="facts">
         <div><strong>Modular</strong><span>Core plus the modules you choose</span></div>
         <div><strong>No signal? Kept</strong><span>Held on the device, sent later</span></div>
-        <div><strong>Your own server</strong><span>One deployment per operator</span></div>
+        <div><strong>Set up to fit</strong><span>Your forms, your words</span></div>
       </div>
     </div>
     <figure>
@@ -396,6 +397,21 @@
   </div>
 </section>
 
+<section id="setup">
+  <div class="wrap records">
+    <div class="head" style="margin-bottom:0">
+      <span class="kicker">Set up with you</span>
+      <h2>It fits what you already do</h2>
+      <p>Most software makes you change to fit it. We work with you to set the app up around how your operation already runs: your checks, your forms, your roles and your words. Setup is done together, for a fee.</p>
+    </div>
+    <ul class="ticks">
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><h4>Your own forms, throughout the app</h4><p>Vessel checks, trip reports, hazard and incident reports, JSAs, inductions and training checklists all take your own questions.</p></div></li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><h4>Your words, not ours</h4><p>The checks in your MTOP become step-by-step checklists, named the way your crew already say them.</p></div></li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><h4>Then nobody has to think about it</h4><p>Once it's set up, a skipper opens the app and the next job is the big button in front of them.</p></div></li>
+    </ul>
+  </div>
+</section>
+
 <section id="app">
   <div class="wrap">
     <div class="head">
@@ -460,10 +476,12 @@
   <div class="wrap">
     <div class="head">
       <span class="kicker">Built for the deck</span>
-      <h2>For gloved hands, wet screens and crew who don't like apps</h2>
+      <h2>Built for someone who's never used a phone</h2>
+      <p>Wet fingers on deck. A dark wheelhouse on a mussel barge at night. A skipper who'd rather be fishing than filling in forms. Once it's set up, it's obvious what to press.</p>
     </div>
     <div class="field-grid">
-      <div class="fact"><span class="mono">Tap targets</span><h3>Big enough for gloves</h3><p>On a touch screen, every control is at least 56px tall and the main action 64px.</p></div>
+      <div class="fact"><span class="mono">Tap targets</span><h3>Big enough for wet fingers</h3><p>On a touch screen, every control is at least 56px tall and the main action 64px.</p></div>
+      <div class="fact"><span class="mono">Night watch</span><h3>Dark for the wheelhouse</h3><p>The screen goes dark at dusk and light at dawn, worked out for your home port. Nobody has to find a setting.</p></div>
       <div class="fact"><span class="mono">No signal</span><h3>Nothing lost offshore</h3><p>A hazard, incident or induction done out of range is kept on the phone and sent once when signal returns.</p></div>
       <div class="fact"><span class="mono">QR labels</span><h3>Scan, don't search</h3><p>Print a label for a vessel or a part. A phone camera opens it, or starts its trip.</p></div>
       <div class="fact"><span class="mono">Plain words</span><h3>Says what it means</h3><p>"Due soon · 4 days". "Open fault: bilge pump 2". No jargon, no menus to hunt through.</p></div>
@@ -510,9 +528,10 @@
     <div class="head">
       <span class="kicker">Pricing</span>
       <h2>Pay for what you need</h2>
-      <p>No per-seat fees. Your plan is the core plus the modules you take, so a two-boat charter doesn't pay for a fleet's worth of software.</p>
+      <p>No per-seat fees. Your plan is the core plus the modules you take, so a two-boat charter doesn't pay for a fleet's worth of software. Setting it up with you is charged separately.</p>
     </div>
     <div class="price-grid">
+      <div class="price"><span class="n">00</span><h3>Set up together</h3><p>We work with you to set the app up around what you already do, for a setup fee.</p></div>
       <div class="price"><span class="n">01</span><h3>Start small</h3><p>Begin with the core and the one module you need most. Most vessel operators start with Asset Manager.</p></div>
       <div class="price"><span class="n">02</span><h3>Add as you grow</h3><p>Take on Safety, People or Schedule when you're ready. Your records and people carry straight across.</p></div>
       <div class="price"><span class="n">03</span><h3>Drop what you don't use</h3><p>A module you stop needing comes off your plan.</p></div>
@@ -530,8 +549,8 @@
     <div class="steps">
       <div class="step"><span class="mono">01</span><h3>Talk to us</h3><p>Tell us about your vessels, your crew and what you track today.</p></div>
       <div class="step"><span class="mono">02</span><h3>Choose your modules</h3><p>We set up your own deployment with the core, your modules and the maritime starter kit.</p></div>
-      <div class="step"><span class="mono">03</span><h3>Match it to your MTOP</h3><p>Your checks, roles and certificates, in your words. We do the setup with you.</p></div>
-      <div class="step"><span class="mono">04</span><h3>Trial on deck</h3><p>Your crew use it on real trips before you rely on it, including the skipper who's never used an app.</p></div>
+      <div class="step"><span class="mono">03</span><h3>Set it up together</h3><p>Your checks, forms, roles and certificates, matched to what you do now. We do the setup with you, for a fee.</p></div>
+      <div class="step"><span class="mono">04</span><h3>Trial on deck</h3><p>Your crew use it on real trips before you rely on it, including the skipper who's never used a phone.</p></div>
     </div>
   </div>
 </section>
