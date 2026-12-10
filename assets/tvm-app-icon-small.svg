@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="120" height="120" role="img" aria-label="Tasman Vessel Management app icon, small size">
+  <title>Tasman Vessel Management app icon — small size</title>
+  <rect x="0" y="0" width="64" height="64" rx="15" fill="#0B1F33"></rect>
+  <g fill="none" stroke="#67E8F9" stroke-width="3.6" stroke-linecap="round">
+    <path d="M14 19.5 H50"></path>
+    <path d="M32 19.5 C 32 33, 33.5 39, 39.5 44.5 C 43.5 48.2, 47 49.6, 50 50.2"></path>
+  </g>
+  <circle cx="50" cy="50.2" r="3.4" fill="#F59E0B"></circle>
+</svg>
