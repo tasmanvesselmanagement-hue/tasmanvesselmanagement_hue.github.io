@@ -173,6 +173,20 @@
   .callout{margin-top:20px;display:flex;gap:20px;align-items:center;border:1px solid var(--accent);border-radius:var(--r-card);padding:22px 28px;background:rgba(103,232,249,0.06)}
   .callout p{font-size:17px}
   .callout strong{color:var(--accent);font-weight:600}
+  .daynight{margin-top:48px;max-width:1014px;margin-left:auto;margin-right:auto}
+  .dn{position:relative;--pos:50%}
+  .dn img{display:block;width:100%;height:auto}
+  .dn .dn-night{position:absolute;inset:0;clip-path:inset(0 0 0 var(--pos))}
+  .dn-line{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:var(--accent);pointer-events:none}
+  .dn-line::after{content:"";position:absolute;top:50%;left:50%;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:999px;background:var(--canvas);border:2px solid var(--accent)}
+  .dn-legend{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .dn-hint{font:400 12px/1 var(--mono);color:var(--muted)}
+  .dn-tag{font:600 11.5px/1 var(--body);letter-spacing:0.05em;text-transform:uppercase;border-radius:999px;padding:6px 12px;pointer-events:none}
+  .dn-day{background:#fff;color:var(--ink);border:1px solid var(--paper-rule)}
+  .dn-nt{background:var(--canvas);color:var(--accent);border:1px solid var(--accent)}
+  .dn-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+  .dn-range:focus-visible{opacity:0.001}
+  .dn:has(.dn-range:focus-visible) .dn-line::after{outline:3px solid var(--amber);outline-offset:2px}
   /* pricing */
   .price-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
   .price{background:var(--surface);border:1px solid var(--hairline);border-radius:var(--r-card);padding:28px}
@@ -467,11 +481,12 @@
     <div class="head" style="margin-bottom:0">
       <span class="kicker">Set up with you</span>
       <h2>It fits what you already do</h2>
-      <p>Most software makes you change to fit it. We work with you to set the app up around how your operation already runs: your checks, your forms, your roles and your words. Setup is done together, for a fee.</p>
+      <p>Most software makes you change to fit it. We work with you to set the app up around how your operation already runs: your checks, your forms, your roles and your words. Then we bring across what you already have from your current systems, so nothing is lost. Setup is done together, for a fee.</p>
     </div>
     <ul class="ticks">
       <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><h4>Your own forms, throughout the app</h4><p>Vessel checks, trip reports, hazard and incident reports, JSAs, inductions and training checklists all take your own questions.</p></div></li>
       <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><h4>Your words, not ours</h4><p>The checks in your MTOP become step-by-step checklists, named the way your crew already say them.</p></div></li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><h4>What you have now comes with you</h4><p>We move your records across from spreadsheets, paper logs and other software: vessels, crew, certificates and their due dates. Your history is kept.</p></div></li>
       <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><h4>Then nobody has to think about it</h4><p>Once it's set up, a skipper opens the app and the next job is the big button in front of them.</p></div></li>
     </ul>
   </div>
@@ -567,6 +582,19 @@
       <div class="fact"><span class="mono">QR labels</span><h3>Scan, don't search</h3><p>Print a label for a vessel or a part. A phone camera opens it, or starts its trip.</p></div>
       <div class="fact"><span class="mono">Plain words</span><h3>Says what it means</h3><p>"Due soon · 4 days". "Open fault: bilge pump 2". No jargon, no menus to hunt through.</p></div>
     </div>
+    <figure class="daynight">
+      <div class="dn-legend" aria-hidden="true"><span class="dn-tag dn-day">Day</span><span class="dn-hint">← drag →</span><span class="dn-tag dn-nt">Night watch</span></div>
+      <div class="shot">
+        <div class="bar"><i></i><i></i><i></i><span>Asset Manager · Vessel · Day and Night watch</span></div>
+        <div class="dn" style="--pos:50%">
+          <img src="screens/asset.png" alt="A vessel's page by day: white cards on a light background" width="1014" height="656" loading="lazy">
+          <img class="dn-night" src="screens/asset-night.png" alt="The same page in Night watch: dark navy, with bright cyan and amber for what matters" width="1014" height="656" loading="lazy">
+          <span class="dn-line" aria-hidden="true"></span>
+          <input class="dn-range" type="range" min="0" max="100" value="50" aria-label="Slide between day and Night watch">
+        </div>
+      </div>
+      <figcaption><b>The same vessel, day and night.</b> Drag across to compare. At dusk the app switches to Night watch by itself, so the screen doesn't blind a skipper in a dark wheelhouse.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -612,7 +640,7 @@
       <p>No per-vessel or per-seat fees. Your plan is the core plus the modules you take, so adding a boat or a staff member doesn't change what you pay, and a two-boat charter doesn't pay for a fleet's worth of software. Setting it up with you is charged separately.</p>
     </div>
     <div class="price-grid">
-      <div class="price"><span class="n">00</span><h3>Set up together</h3><p>We work with you to set the app up around what you already do, for a setup fee.</p></div>
+      <div class="price"><span class="n">00</span><h3>Set up together</h3><p>We set the app up around what you already do and bring your existing records across, for a setup fee.</p></div>
       <div class="price"><span class="n">01</span><h3>Start small</h3><p>Begin with the core and the one module you need most. Most vessel operators start with Asset Manager.</p></div>
       <div class="price"><span class="n">02</span><h3>Add as you grow</h3><p>Take on Safety, HR, Food Compliance or Schedule when you're ready. Your records and people carry straight across.</p></div>
       <div class="price"><span class="n">03</span><h3>Drop what you don't use</h3><p>A module you stop needing comes off your plan.</p></div>
@@ -630,7 +658,7 @@
     <div class="steps">
       <div class="step"><span class="mono">01</span><h3>Talk to us</h3><p>Tell us about your vessels, your crew and what you track today.</p></div>
       <div class="step"><span class="mono">02</span><h3>Choose your modules</h3><p>We set up your own deployment with the core and the modules you need.</p></div>
-      <div class="step"><span class="mono">03</span><h3>Set it up together</h3><p>Your checks, forms, roles and certificates, matched to what you do now. We do the setup with you, for a fee.</p></div>
+      <div class="step"><span class="mono">03</span><h3>Set it up together</h3><p>Your checks, forms, roles and certificates, matched to what you do now, and your records brought across from the systems you use today. We do the setup with you, for a fee.</p></div>
       <div class="step"><span class="mono">04</span><h3>Trial on deck</h3><p>Your crew use it on real trips before you rely on it, including the skipper who's never used a phone.</p></div>
     </div>
   </div>
@@ -762,6 +790,13 @@
       status.innerHTML = 'That did not send. Please email <a href="mailto:sam@tasmanvesselmanagement.co.nz">sam@tasmanvesselmanagement.co.nz</a>.';
     }
   });
+</script>
+<script>
+document.querySelectorAll('.dn').forEach(function (box) {
+  var r = box.querySelector('.dn-range');
+  var set = function () { box.style.setProperty('--pos', r.value + '%'); };
+  r.addEventListener('input', set); set();
+});
 </script>
 </body>
 </html>
