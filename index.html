@@ -89,7 +89,7 @@
   .shot.missing img{display:none}
   .shot.missing .ph{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;aspect-ratio:16/10;color:var(--muted);font:400 13px/1.4 var(--mono);text-align:center;padding:24px;
     background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(35,80,111,0.25) 14px 15px)}
-  .shot.phone{max-width:300px;border-radius:28px;padding:10px;background:var(--deep)}
+  .shot.phone{max-width:360px;border-radius:28px;padding:10px;background:var(--deep)}
   .shot.phone img,.shot.phone .ph{border-radius:20px}
   .shot.phone.missing .ph{aspect-ratio:9/19}
   figcaption{font-size:14px;color:var(--muted);margin-top:12px}
@@ -135,9 +135,9 @@
   .kit strong{color:var(--text);font-weight:500}
 
   /* gallery */
-  .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:40px 32px}
+  .gallery{display:grid;grid-template-columns:1fr;gap:56px;max-width:1024px;margin:0 auto}
   .gallery .wide{grid-column:1 / -1}
-  .phones{display:flex;gap:32px;justify-content:center;flex-wrap:wrap}
+  .phones{display:flex;gap:48px;justify-content:center;flex-wrap:wrap}
 
   /* field use */
   .field-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
@@ -259,7 +259,7 @@
     <figure>
       <div class="shot">
         <div class="bar"><i></i><i></i><i></i><span>Asset Manager · Fleet map</span></div>
-        <img src="screens/fleet-map.png" alt="The fleet map: each vessel on LINZ aerial photos, with its live position" width="1904" height="900">
+        <img src="screens/fleet-map.jpg" alt="The fleet map: each vessel on LINZ aerial photos, with where it is kept" width="1024" height="624">
         <div class="ph">Screenshot to come<br>Asset Manager · Fleet map</div>
       </div>
     </figure>
@@ -423,34 +423,42 @@
       <figure>
         <div class="shot">
           <div class="bar"><i></i><i></i><i></i><span>Asset Manager · Vessel</span></div>
-          <img src="screens/asset.png" alt="A vessel's page: open faults and overdue maintenance first, then compliance coming up and recent trips" width="1904" height="900">
-          <div class="ph">Screenshot to come<br>A vessel's page</div>
+          <img src="screens/asset.png" alt="A vessel's page: open faults and overdue maintenance first, then compliance coming up and recent trips" width="1014" height="656" loading="lazy">
+          <div class="ph">Screenshot to come</div>
         </div>
         <figcaption><b>A vessel's page.</b> What needs attention first, then what's coming up, then its trips.</figcaption>
       </figure>
       <figure>
         <div class="shot">
+          <div class="bar"><i></i><i></i><i></i><span>Asset Manager · Schedule</span></div>
+          <img src="screens/worklist.png" alt="The fleet's work list: overdue and due-soon jobs, open faults by urgency, and everything scheduled" width="1014" height="620" loading="lazy">
+          <div class="ph">Screenshot to come</div>
+        </div>
+        <figcaption><b>The whole fleet's jobs.</b> What needs doing now, every open fault, and what's scheduled next.</figcaption>
+      </figure>
+      <figure>
+        <div class="shot">
           <div class="bar"><i></i><i></i><i></i><span>People · Person</span></div>
-          <img src="screens/person.png" alt="A crew member's page: a first aid certificate due soon, then their current licence and medical" width="1904" height="900">
-          <div class="ph">Screenshot to come<br>A person's page</div>
+          <img src="screens/person.png" alt="A crew member's page: a first aid certificate due soon, then their current licence and medical" width="1014" height="684" loading="lazy">
+          <div class="ph">Screenshot to come</div>
         </div>
         <figcaption><b>A crew member's page.</b> Certificates and licences, with what's due first.</figcaption>
       </figure>
       <figure>
         <div class="shot">
-          <div class="bar"><i></i><i></i><i></i><span>Schedule · Week</span></div>
-          <img src="screens/schedule.png" alt="The Schedule week view: each day's cruises with their status" width="1904" height="900">
-          <div class="ph">Screenshot to come<br>Schedule planner</div>
+          <div class="bar"><i></i><i></i><i></i><span>Safety · Risks</span></div>
+          <img src="screens/safety.png" alt="A mussel barge's risk register: person overboard, entanglement in the lifter, fatigue" width="1024" height="524" loading="lazy">
+          <div class="ph">Screenshot to come</div>
         </div>
-        <figcaption><b>The week.</b> Every departure, where it leaves from, and whether it's confirmed or done.</figcaption>
+        <figcaption><b>A vessel's risk register.</b> Each risk rated with its controls, and due for review.</figcaption>
       </figure>
       <figure>
         <div class="shot">
-          <div class="bar"><i></i><i></i><i></i><span>Safety · Risks</span></div>
-          <img src="screens/safety.png" alt="A mussel barge's risk register: person overboard, entanglement in the lifter, fatigue" width="1904" height="900">
-          <div class="ph">Screenshot to come<br>Safety risk register</div>
+          <div class="bar"><i></i><i></i><i></i><span>Schedule · Week</span></div>
+          <img src="screens/schedule.png" alt="The Schedule week view: each day's cruises with their status" width="1014" height="652" loading="lazy">
+          <div class="ph">Screenshot to come</div>
         </div>
-        <figcaption><b>A vessel's risk register.</b> Each risk rated with its controls, and due for review.</figcaption>
+        <figcaption><b>The week.</b> Every departure, where it leaves from, and whether it's confirmed or done.</figcaption>
       </figure>
       <div class="wide phones">
         <figure>
