@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tasman Vessel Management — vessels, crew and compliance in one app, powered by blnk</title>
-<meta name="description" content="Operations software for New Zealand vessel operators. Start with the core, add the modules you need: assets and trips, safety, people and HR, food compliance, schedule and roster. Powered by blnk.">
+<title>Tasman Vessel Management — commercial vessel compliance in one app, powered by blnk</title>
+<meta name="description" content="Commercial vessel compliance in one app for New Zealand operators: surveys, audits, trips and sea time, maintenance and crew certificates. Priced per module, not per boat. Start with the core, add the modules you need: assets and trips, safety, people and HR, food compliance, schedule and roster. Powered by blnk.">
 <link rel="icon" type="image/svg+xml" href="assets/tvm-app-icon-small.svg">
 <link rel="apple-touch-icon" href="assets/tvm-app-icon-180.png">
 <meta property="og:type" content="website">
@@ -71,8 +71,7 @@
   /* hero */
   .hero{padding:72px 0 72px;position:relative;overflow:hidden}
   .hero-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:64px;align-items:end}
-  .hero-map{margin-top:48px}
-  .hero-map .shot{box-shadow:0 30px 80px -30px rgba(0,0,0,0.6)}
+  .hero-map{margin-bottom:56px}
   .hero h1{font-size:clamp(36px,4.8vw,58px);font-weight:500;margin-bottom:0}
   .hero h1 em{font-style:normal;color:var(--accent)}
   .lede{font-size:18px;color:var(--text-2);max-width:640px;margin-bottom:28px}
@@ -133,9 +132,6 @@
   .mod ul{list-style:none;margin-top:14px;font-size:14px;color:var(--data)}
   .mod li{padding:6px 0;border-top:1px solid var(--rule)}
   .mod.also{background:transparent;border-style:dashed;border-color:var(--dash)}
-  .kit{margin-top:20px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;border:1px solid var(--hairline);border-radius:var(--r-card);padding:22px 28px;background:var(--deep)}
-  .kit p{font-size:15px}
-  .kit strong{color:var(--text);font-weight:500}
 
   /* gallery */
   .gallery{display:grid;grid-template-columns:1fr;gap:56px;max-width:1024px;margin:0 auto}
@@ -168,6 +164,15 @@
   .ticks h4{font-size:17px;margin-bottom:4px}
   .ticks p{font-size:15px}
 
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .why{background:var(--surface);border:1px solid var(--hairline);border-radius:var(--r-card);padding:26px 28px}
+  .why h3{font-size:19px;margin:18px 0 8px}
+  .why p{font-size:15px}
+  .ico{flex-shrink:0;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--raised);border:1px solid var(--hairline);color:var(--accent)}
+  .ico svg{width:24px;height:24px}
+  .callout{margin-top:20px;display:flex;gap:20px;align-items:center;border:1px solid var(--accent);border-radius:var(--r-card);padding:22px 28px;background:rgba(103,232,249,0.06)}
+  .callout p{font-size:17px}
+  .callout strong{color:var(--accent);font-weight:600}
   /* pricing */
   .price-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
   .price{background:var(--surface);border:1px solid var(--hairline);border-radius:var(--r-card);padding:28px}
@@ -222,7 +227,7 @@
   @media (max-width:980px){
     .hero-grid,.records,.contact,.about{grid-template-columns:1fr}
     .hero-grid{gap:28px}
-    .modules,.price-grid{grid-template-columns:1fr 1fr}
+    .modules,.price-grid,.why-grid{grid-template-columns:1fr 1fr}
     .field-grid,.steps{grid-template-columns:1fr 1fr}
   }
   @media (min-width:1600px){
@@ -245,8 +250,8 @@
     .nav-links a{padding:12px 0}
     .nav-toggle{display:block}
     .nav-cta{display:none}
-    .compare,.modules,.price-grid,.gallery,.field-grid,.steps{grid-template-columns:1fr}
-    .kit{grid-template-columns:1fr}
+    .compare,.modules,.price-grid,.gallery,.field-grid,.steps,.why-grid{grid-template-columns:1fr}
+    .callout{flex-direction:column;align-items:flex-start}
     .core{flex-direction:column}
     .facts{grid-template-columns:1fr}
     section{padding:64px 0}
@@ -280,36 +285,45 @@
   <div class="wrap hero-grid">
     <div>
       <span class="kicker">Powered by blnk · Taking pilot operators</span>
-      <h1>Vessels, crew and compliance in one app. <em>Pay for the parts you use.</em></h1>
+      <h1>Commercial vessel compliance in one app. <em>Pay per module, not per boat.</em></h1>
     </div>
     <div>
-      <p class="lede">Log trips, faults and maintenance on the boat. Keep people, certificates and inductions current. Report a hazard from the deck. We set it up with you to match what you already do, so it's simple enough for crew who've never used a phone.</p>
+      <p class="lede">Trips and logbooks, maintenance, surveys, drills, crew certificates and audits, kept on the phones your crew already carry. Start with your boats, then use it for any asset you own. We set it up with you to match what you already do, so it's simple enough for crew who've never used a phone.</p>
       <div class="ctas">
         <a class="btn btn-primary" href="#contact">Register your interest</a>
         <a class="btn btn-secondary" href="#modules">See the modules</a>
       </div>
       <div class="facts">
-        <div><strong>Modular</strong><span>Core plus the modules you choose</span></div>
-        <div><strong>No signal? Kept</strong><span>Held on the device, sent later</span></div>
-        <div><strong>Set up to fit</strong><span>Your forms, your words</span></div>
+        <div><strong>Per module</strong><span>No charge per boat or per person</span></div>
+        <div><strong>Audit-ready</strong><span>A vessel's records in one PDF</span></div>
+        <div><strong>Simple on deck</strong><span>Set up in your words, with you</span></div>
       </div>
     </div>
-  </div>
-  <div class="wrap">
-    <figure class="hero-map">
-      <div class="shot">
-        <div class="bar"><i></i><i></i><i></i><span>Asset Manager · Fleet map · 3D</span></div>
-        <img src="screens/fleet-map.jpg" alt="The fleet map in 3D over Tasman Bay: Tūī at Kaiteriteri, Tasman Venture at Māpua Wharf and Kōtare at Port Nelson, on LINZ aerial photos" width="1600" height="900">
-        <div class="ph">Screenshot to come<br>Asset Manager · Fleet map</div>
-      </div>
-      <figcaption><b>The fleet map, in 3D.</b> Every vessel where it's kept, on LINZ aerial photos and terrain. Full screen in the app.</figcaption>
-    </figure>
   </div>
   <div class="wrap" aria-hidden="true">
     <svg class="route" viewBox="0 0 1180 28" preserveAspectRatio="none" fill="none">
       <path d="M0 6 H560 C 640 6, 700 22, 1170 22" stroke="#67E8F9" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/>
       <circle cx="1170" cy="22" r="3.5" fill="#F59E0B"/>
     </svg>
+  </div>
+</section>
+
+<section id="what" class="alt">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">What it does</span>
+      <h2>Your vessel compliance, done on the boat</h2>
+      <p>A system to manage commercial vessel compliance that grows with you: from one boat's logbook to every asset you run.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M8.5 13l2.5 2.5 4.5-5"/></svg></span><h3>Maritime compliance</h3><p>Surveys, MOSS audits, radio licences, drills and vessel checks, each with its due date. Anything due soon shows before it lapses.</p></div>
+      <div class="why"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg></span><h3>Audits</h3><p>Pick a vessel and a period: its compliance, faults, maintenance, drills and trips come out as one PDF for your auditor.</p></div>
+      <div class="why"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="11" rx="5.5"/><path d="M8 9.5l2.5 2.5L16 7"/><path d="M12 18v3M8.5 19.5L7 21M15.5 19.5L17 21"/></svg></span><h3>Simple and user friendly</h3><p>Big buttons, plain words and your own checklists. Once it's set up, crew open it and do the next job.</p></div>
+      <div class="why"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="11" r="7"/><path d="M12 7.5V11l2.5 1.5"/><path d="M2 21c1.7 0 1.7-1 3.3-1s1.7 1 3.4 1 1.6-1 3.3-1 1.7 1 3.3 1 1.7-1 3.4-1 1.6 1 3.3 1"/></svg></span><h3>Track sea time</h3><p>Every trip records the skipper, the crew and the time away, so each person's sea time builds up as they work.</p></div>
+      <div class="why"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span><h3>Export anything</h3><p>Assets, trip and maintenance records, safety, staff and food records all export to a spreadsheet whenever you want them. Your records stay yours.</p></div>
+      <div class="why"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 12l9 4 9-4"/><path d="M3 17l9 4 9-4"/></svg></span><h3>Any asset, not just boats</h3><p>Start with your vessels, then add vehicles, trailers, plant, buildings and gear, each with its own checks, faults and maintenance.</p></div>
+    </div>
+    <div class="callout"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><p><strong>Priced per module, not per boat.</strong> We don't charge more for an extra vessel or an extra staff member. You pay only for the functionality you use, so it stays affordable as you grow.</p></div>
   </div>
 </section>
 
@@ -365,19 +379,21 @@
 
     <div class="modules">
       <div class="mod">
-        <div class="top"><span class="pill steel">Module</span></div>
+        <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16h20l-3 4H5z"/><path d="M6 16v-5h8l3 5"/><path d="M10 11V5"/><path d="M10 6l4 3h-4"/></svg></span><span class="pill steel">Module</span></div>
         <h3>Asset Manager</h3>
-        <p>The vessel's logbook and maintenance record.</p>
+        <p>The vessel's logbook and maintenance record, for any asset you run.</p>
         <ul>
           <li>Start a trip: who's in charge, who's going, where from</li>
+          <li>Sea time: each trip's skipper, crew and time away</li>
           <li>Faults, maintenance and engine-hour services</li>
-          <li>Drills, checks and compliance dates</li>
+          <li>Drills, checks, surveys and compliance dates</li>
+          <li>Audit pack for a period, as a PDF</li>
           <li>Fleet map with live AIS positions</li>
           <li>QR labels that open the vessel or part</li>
         </ul>
       </div>
       <div class="mod">
-        <div class="top"><span class="pill steel">Module</span></div>
+        <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg></span><span class="pill steel">Module</span></div>
         <h3>Safety</h3>
         <p>Hazards, risks and incidents, sized for a small operator.</p>
         <ul>
@@ -389,7 +405,7 @@
         </ul>
       </div>
       <div class="mod">
-        <div class="top"><span class="pill steel">Module</span></div>
+        <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17.5 14c2.4 0 4 1.8 4 4.5"/></svg></span><span class="pill steel">Module</span></div>
         <h3>HR</h3>
         <p>Each staff member from hiring to leaving. The core lists who's in your organisation; HR keeps their records.</p>
         <ul>
@@ -402,7 +418,7 @@
         </ul>
       </div>
       <div class="mod">
-        <div class="top"><span class="pill steel">Module</span></div>
+        <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v3M12 3v3"/></svg></span><span class="pill steel">Module</span></div>
         <h3>Food Compliance</h3>
         <p>Run a café or galley on your boat? Your food control plan records, on a phone.</p>
         <ul>
@@ -414,7 +430,7 @@
         </ul>
       </div>
       <div class="mod">
-        <div class="top"><span class="pill steel">Module</span></div>
+        <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7.5 14h2M11 14h2M14.5 14h2"/></svg></span><span class="pill steel">Module</span></div>
         <h3>Schedule</h3>
         <p>Services, departures and their reports.</p>
         <ul>
@@ -424,7 +440,7 @@
         </ul>
       </div>
       <div class="mod">
-        <div class="top"><span class="pill steel">Module · with Schedule</span></div>
+        <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="12" cy="14" r="1.6"/><path d="M9 19c.4-1.6 1.6-2.5 3-2.5s2.6.9 3 2.5"/></svg></span><span class="pill steel">Module · with Schedule</span></div>
         <h3>Roster</h3>
         <p>Availability and the weekly roster, built on Schedule's departures.</p>
         <ul>
@@ -433,7 +449,7 @@
         </ul>
       </div>
       <div class="mod also wide-mod">
-        <div class="top"><span class="pill steel">Also available</span></div>
+        <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg></span><span class="pill steel">Also available</span></div>
         <h3>For the rest of the business</h3>
         <p>The same app runs more than boats.</p>
         <ul>
@@ -443,10 +459,6 @@
       </div>
     </div>
 
-    <div class="kit">
-      <img src="assets/tvm-mark-cyan.svg" alt="" width="56" height="56">
-      <p><strong>Maritime starter kit.</strong> Loaded when your operation is set up: a vessel type with MMSI, call sign, MNZ registration and engine hours, the roles of Skipper, Engineer, Crew and Deckhand, and a monthly vessel check. You change any of it to suit your MTOP; your edits are never written over.</p>
-    </div>
   </div>
 </section>
 
@@ -472,6 +484,14 @@
       <h2>What it looks like</h2>
       <p>Screens from the app as it is today. The same app runs in a browser at the office and on a phone on deck. Shown with example data: the operator, vessels and crew are made up.</p>
     </div>
+    <figure class="hero-map">
+      <div class="shot">
+        <div class="bar"><i></i><i></i><i></i><span>Asset Manager · Fleet map · 3D</span></div>
+        <img src="screens/fleet-map.jpg" alt="The fleet map in 3D over Tasman Bay: Tūī at Kaiteriteri, Tasman Venture at Māpua Wharf and Kōtare at Port Nelson, on LINZ aerial photos" width="1600" height="900">
+        <div class="ph">Screenshot to come<br>Asset Manager · Fleet map</div>
+      </div>
+      <figcaption><b>The fleet map, in 3D.</b> Every vessel where it's kept, on LINZ aerial photos and terrain. Full screen in the app.</figcaption>
+    </figure>
     <div class="gallery">
       <figure>
         <div class="shot">
@@ -589,7 +609,7 @@
     <div class="head">
       <span class="kicker">Pricing</span>
       <h2>Pay for what you need</h2>
-      <p>No per-seat fees. Your plan is the core plus the modules you take, so a two-boat charter doesn't pay for a fleet's worth of software. Setting it up with you is charged separately.</p>
+      <p>No per-vessel or per-seat fees. Your plan is the core plus the modules you take, so adding a boat or a staff member doesn't change what you pay, and a two-boat charter doesn't pay for a fleet's worth of software. Setting it up with you is charged separately.</p>
     </div>
     <div class="price-grid">
       <div class="price"><span class="n">00</span><h3>Set up together</h3><p>We work with you to set the app up around what you already do, for a setup fee.</p></div>
@@ -609,7 +629,7 @@
     </div>
     <div class="steps">
       <div class="step"><span class="mono">01</span><h3>Talk to us</h3><p>Tell us about your vessels, your crew and what you track today.</p></div>
-      <div class="step"><span class="mono">02</span><h3>Choose your modules</h3><p>We set up your own deployment with the core, your modules and the maritime starter kit.</p></div>
+      <div class="step"><span class="mono">02</span><h3>Choose your modules</h3><p>We set up your own deployment with the core and the modules you need.</p></div>
       <div class="step"><span class="mono">03</span><h3>Set it up together</h3><p>Your checks, forms, roles and certificates, matched to what you do now. We do the setup with you, for a fee.</p></div>
       <div class="step"><span class="mono">04</span><h3>Trial on deck</h3><p>Your crew use it on real trips before you rely on it, including the skipper who's never used a phone.</p></div>
     </div>
@@ -662,7 +682,7 @@
       </div>
     <ul class="ticks">
       <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><h4>One company, not a reseller</h4><p>The app, your deployment and your setup all come from the same team. There's no middleman between you and the people who build it.</p></div></li>
-      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><h4>Set up for boats</h4><p>A TVM deployment starts with the maritime kit: vessels with MMSI, call sign, MNZ registration and engine hours; Skipper, Engineer, Crew and Deckhand roles; and a monthly vessel check.</p></div></li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><h4>Small business, not enterprise</h4><p>Sized and priced for a small operator: no per-seat licences, no consultants, nothing you don't use.</p></div></li>
       <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><h4>Privacy and terms</h4><p>blnk's <a href="https://blnk.nz/privacy" target="_blank" rel="noopener">privacy policy</a> and <a href="https://blnk.nz/terms" target="_blank" rel="noopener">terms</a> cover TVM too.</p></div></li>
     </ul>
     </div>
