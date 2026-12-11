@@ -69,13 +69,15 @@
   .route{display:block;width:100%;height:28px}
 
   /* hero */
-  .hero{padding:88px 0 72px;position:relative;overflow:hidden}
-  .hero-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center}
-  .hero h1{font-size:clamp(36px,4.8vw,58px);font-weight:500;margin-bottom:22px}
+  .hero{padding:72px 0 72px;position:relative;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:64px;align-items:end}
+  .hero-map{margin-top:48px}
+  .hero-map .shot{box-shadow:0 30px 80px -30px rgba(0,0,0,0.6)}
+  .hero h1{font-size:clamp(36px,4.8vw,58px);font-weight:500;margin-bottom:0}
   .hero h1 em{font-style:normal;color:var(--accent)}
-  .lede{font-size:18px;color:var(--text-2);max-width:540px;margin-bottom:32px}
+  .lede{font-size:18px;color:var(--text-2);max-width:640px;margin-bottom:28px}
   .ctas{display:flex;gap:14px;flex-wrap:wrap}
-  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px;border-top:1px solid var(--hairline);padding-top:18px}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:32px;border-top:1px solid var(--hairline);padding-top:18px}
   .facts strong{display:block;font:500 13px/1.4 var(--mono);color:var(--accent);letter-spacing:0.04em}
   .facts span{font-size:14px;color:var(--muted)}
 
@@ -219,8 +221,17 @@
   .hero-grid>*,.records>*,.contact>*,.about>*,.gallery>*,.modules>*{min-width:0}
   @media (max-width:980px){
     .hero-grid,.records,.contact,.about{grid-template-columns:1fr}
+    .hero-grid{gap:28px}
     .modules,.price-grid{grid-template-columns:1fr 1fr}
     .field-grid,.steps{grid-template-columns:1fr 1fr}
+  }
+  @media (min-width:1600px){
+    :root{--max:1280px}
+    body{zoom:1.1}
+  }
+  @media (min-width:2200px){
+    :root{--max:1360px}
+    body{zoom:1.3}
   }
   @media (max-width:1100px){
     .nav-links{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:4px;background:var(--canvas);border-bottom:1px solid var(--hairline);padding:12px 24px}
@@ -270,6 +281,8 @@
     <div>
       <span class="kicker">Powered by blnk · Taking pilot operators</span>
       <h1>Vessels, crew and compliance in one app. <em>Pay for the parts you use.</em></h1>
+    </div>
+    <div>
       <p class="lede">Log trips, faults and maintenance on the boat. Keep people, certificates and inductions current. Report a hazard from the deck. We set it up with you to match what you already do, so it's simple enough for crew who've never used a phone.</p>
       <div class="ctas">
         <a class="btn btn-primary" href="#contact">Register your interest</a>
@@ -281,12 +294,15 @@
         <div><strong>Set up to fit</strong><span>Your forms, your words</span></div>
       </div>
     </div>
-    <figure>
+  </div>
+  <div class="wrap">
+    <figure class="hero-map">
       <div class="shot">
-        <div class="bar"><i></i><i></i><i></i><span>Asset Manager · Fleet map</span></div>
-        <img src="screens/fleet-map.jpg" alt="The fleet map: each vessel on LINZ aerial photos, with where it is kept" width="1024" height="624">
+        <div class="bar"><i></i><i></i><i></i><span>Asset Manager · Fleet map · 3D</span></div>
+        <img src="screens/fleet-map.jpg" alt="The fleet map in 3D over Tasman Bay: Tūī at Kaiteriteri, Tasman Venture at Māpua Wharf and Kōtare at Port Nelson, on LINZ aerial photos" width="1600" height="900">
         <div class="ph">Screenshot to come<br>Asset Manager · Fleet map</div>
       </div>
+      <figcaption><b>The fleet map, in 3D.</b> Every vessel where it's kept, on LINZ aerial photos and terrain. Full screen in the app.</figcaption>
     </figure>
   </div>
   <div class="wrap" aria-hidden="true">
