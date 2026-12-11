@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tasman Vessel Management — vessels, crew and compliance in one app, powered by blnk</title>
-<meta name="description" content="Operations software for New Zealand vessel operators. Start with the core, add the modules you need: assets and trips, safety, people, schedule and roster. Powered by blnk.">
+<meta name="description" content="Operations software for New Zealand vessel operators. Start with the core, add the modules you need: assets and trips, safety, people and HR, food compliance, schedule and roster. Powered by blnk.">
 <link rel="icon" type="image/svg+xml" href="assets/tvm-app-icon-small.svg">
 <link rel="apple-touch-icon" href="assets/tvm-app-icon-180.png">
 <meta property="og:type" content="website">
@@ -123,6 +123,7 @@
   .pill.steel{border:1px solid var(--dash);color:var(--text-2)}
   .pill.amber{border:1px solid rgba(245,158,11,0.6);color:var(--amber-text);background:rgba(245,158,11,0.08)}
   .modules{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .modules .wide-mod{grid-column:1 / -1}
   .mod{background:var(--surface);border:1px solid var(--hairline);border-radius:var(--r-card);padding:26px 28px;display:flex;flex-direction:column}
   .mod .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
   .mod h3{font-size:19px;margin-bottom:8px}
@@ -326,7 +327,7 @@
       <span class="pill cyan">✓ Always included</span>
       <div>
         <h3>The core</h3>
-        <p>Your organisation, people and job titles, a Feed for notices to the team, and settings: locations, suppliers and map drawings every module shares. Sign-in by emailed code, so nobody has a password to forget.</p>
+        <p>Your organisation and your team list: everyone's name, contact details and job title, and what they can see. A Feed for notices to the team, and settings every module shares: locations, suppliers and map drawings. Sign-in by emailed code, so nobody has a password to forget.</p>
       </div>
     </div>
 
@@ -356,15 +357,28 @@
         </ul>
       </div>
       <div class="mod">
-        <div class="top"><span class="pill steel">Module</span></div>
+        <div class="top"><span class="pill steel">Module · HR</span></div>
         <h3>People</h3>
-        <p>Who's ready for which role, and what's due.</p>
+        <p>The HR side: each staff member from hiring to leaving. The core keeps the team list; this keeps their records.</p>
         <ul>
-          <li>Certificates, licences, training and medicals</li>
+          <li>Staff records: employment and personal details</li>
           <li>Inductions run on a phone and signed</li>
-          <li>Policies staff confirm they've read</li>
-          <li>Leave, check-ins and reviews</li>
+          <li>Certificates, licences, training and medicals, with what's due</li>
+          <li>Leave, check-ins and performance reviews</li>
+          <li>Gear issued and returned</li>
           <li>Vacancies, applicants and offers</li>
+        </ul>
+      </div>
+      <div class="mod">
+        <div class="top"><span class="pill steel">Module</span></div>
+        <h3>Food Compliance</h3>
+        <p>Run a café or galley on your boat? Your food control plan records, on a phone.</p>
+        <ul>
+          <li>Fridge, cooking, cooling and hot-holding checks</li>
+          <li>Cleaning, receiving and allergen records</li>
+          <li>Corrective action when a check fails</li>
+          <li>Linked to Asset Manager: a vessel's page shows its food plan and what's due today</li>
+          <li>Audit pack for your verifier, as a PDF</li>
         </ul>
       </div>
       <div class="mod">
@@ -386,12 +400,11 @@
           <li>The week's roster in one view</li>
         </ul>
       </div>
-      <div class="mod also">
+      <div class="mod also wide-mod">
         <div class="top"><span class="pill steel">Also available</span></div>
         <h3>For the rest of the business</h3>
         <p>The same app runs more than boats.</p>
         <ul>
-          <li>Food Compliance — food control plan records and audit packs</li>
           <li>Commerce — products, orders, enquiries and your website</li>
           <li>Analytics — your website's traffic</li>
         </ul>
@@ -549,7 +562,7 @@
     <div class="price-grid">
       <div class="price"><span class="n">00</span><h3>Set up together</h3><p>We work with you to set the app up around what you already do, for a setup fee.</p></div>
       <div class="price"><span class="n">01</span><h3>Start small</h3><p>Begin with the core and the one module you need most. Most vessel operators start with Asset Manager.</p></div>
-      <div class="price"><span class="n">02</span><h3>Add as you grow</h3><p>Take on Safety, People or Schedule when you're ready. Your records and people carry straight across.</p></div>
+      <div class="price"><span class="n">02</span><h3>Add as you grow</h3><p>Take on Safety, People, Food Compliance or Schedule when you're ready. Your records and people carry straight across.</p></div>
       <div class="price"><span class="n">03</span><h3>Drop what you don't use</h3><p>A module you stop needing comes off your plan.</p></div>
     </div>
     <p class="note">Each operator runs on its own server, with its own database: your records are not in a shared pool. Plans and module prices are being set with our first operators; register your interest and we'll talk through yours.</p>
@@ -604,7 +617,8 @@
         <select id="interest" name="interest">
           <option>Asset Manager — vessels, trips and maintenance</option>
           <option>Safety — hazards, risks and incidents</option>
-          <option>People — certificates, training and inductions</option>
+          <option>People — HR: staff records, training and certificates</option>
+          <option>Food Compliance — a café or galley on board</option>
           <option>Schedule and Roster</option>
           <option>Not sure yet</option>
         </select>
