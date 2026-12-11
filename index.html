@@ -187,6 +187,18 @@
   .dn-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
   .dn-range:focus-visible{opacity:0.001}
   .dn:has(.dn-range:focus-visible) .dn-line::after{outline:3px solid var(--amber);outline-offset:2px}
+  .alerts{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  .alerts>*{min-width:0}
+  .sub{font-size:19px;margin-bottom:16px}
+  .channels{list-style:none;display:grid;gap:12px}
+  .channels li{display:flex;gap:16px;align-items:flex-start;background:var(--surface);border:1px solid var(--hairline);border-radius:var(--r-card);padding:18px 20px}
+  .channels h4{font-size:16px;margin-bottom:2px}
+  .channels p{font-size:14.5px}
+  .trig{display:grid;grid-template-columns:1fr 1fr;gap:20px;background:var(--surface);border:1px solid var(--hairline);border-radius:var(--r-card);padding:22px 24px}
+  .trig .mono{font-size:12px;color:var(--accent);letter-spacing:0.08em;text-transform:uppercase}
+  .trig ul{list-style:none;margin-top:10px;font-size:14.5px;color:var(--data)}
+  .trig li{padding:7px 0;border-top:1px solid var(--rule)}
+  .alerts .note{margin-top:16px}
   /* pricing */
   .price-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
   .price{background:var(--surface);border:1px solid var(--hairline);border-radius:var(--r-card);padding:28px}
@@ -239,7 +251,7 @@
 
   .hero-grid>*,.records>*,.contact>*,.about>*,.gallery>*,.modules>*{min-width:0}
   @media (max-width:980px){
-    .hero-grid,.records,.contact,.about{grid-template-columns:1fr}
+    .hero-grid,.records,.contact,.about,.alerts{grid-template-columns:1fr}
     .hero-grid{gap:28px}
     .modules,.price-grid,.why-grid{grid-template-columns:1fr 1fr}
     .field-grid,.steps{grid-template-columns:1fr 1fr}
@@ -266,6 +278,7 @@
     .nav-cta{display:none}
     .compare,.modules,.price-grid,.gallery,.field-grid,.steps,.why-grid{grid-template-columns:1fr}
     .callout{flex-direction:column;align-items:flex-start}
+    .trig{grid-template-columns:1fr}
     .core{flex-direction:column}
     .facts{grid-template-columns:1fr}
     section{padding:64px 0}
@@ -489,6 +502,56 @@
       <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><h4>What you have now comes with you</h4><p>We move your records across from spreadsheets, paper logs and other software: vessels, crew, certificates and their due dates. Your history is kept.</p></div></li>
       <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><h4>Then nobody has to think about it</h4><p>Once it's set up, a skipper opens the app and the next job is the big button in front of them.</p></div></li>
     </ul>
+  </div>
+</section>
+
+<section id="alerts" class="alt">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Alerts</span>
+      <h2>The right person hears about it before it's a problem</h2>
+      <p>Set up your own alerts: what to watch, who hears about it, how much warning they get, and how it reaches them. Add a message in your own words, and cover the whole operation, one vessel, or one person.</p>
+    </div>
+    <div class="alerts">
+      <div>
+        <h3 class="sub">How alerts reach people</h3>
+        <ul class="channels">
+          <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span><div><h4>Push notification</h4><p>On the phone app, as it happens. Tapping it opens the exact job, not a list to search.</p></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></span><div><h4>Email</h4><p>As it happens, to the people or teams you choose.</p></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M12 13v4"/></svg></span><div><h4>Daily report</h4><p>One email a day listing what's due soon and overdue.</p></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7 14h10M7 17h6"/></svg></span><div><h4>Weekly report</h4><p>The same summary once a week, on the day you pick.</p></div></li>
+        </ul>
+        <p class="note">Send to everyone who can see the item, to people or teams you name, or to the person it's about, such as the crew member whose certificate is running out. You set how many days' warning "due soon" gives.</p>
+      </div>
+      <div>
+        <h3 class="sub">What can trigger an alert</h3>
+        <div class="trig">
+          <div>
+            <span class="mono">Due soon and overdue</span>
+            <ul>
+              <li>Maintenance and engine-hour services</li>
+              <li>Surveys, audits, licences and other compliance</li>
+              <li>Drills</li>
+              <li>Crew certificates and training</li>
+              <li>Safety actions and risk reviews</li>
+              <li>Contractor reviews and inductions</li>
+              <li>Departure reports</li>
+            </ul>
+          </div>
+          <div>
+            <span class="mono">As it happens</span>
+            <ul>
+              <li>A vessel is overdue back from a trip</li>
+              <li>A fault is opened</li>
+              <li>An incident is logged</li>
+              <li>A JSA needs sign-off, or is signed off</li>
+              <li>Work someone is responsible for is finished and signed off</li>
+            </ul>
+          </div>
+        </div>
+        <p class="note">Also sent automatically: a push for new Feed posts and when someone mentions you, and when the roster is published or cover is needed.</p>
+      </div>
+    </div>
   </div>
 </section>
 
