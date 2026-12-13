@@ -199,6 +199,18 @@
   .trig ul{list-style:none;margin-top:10px;font-size:14.5px;color:var(--data)}
   .trig li{padding:7px 0;border-top:1px solid var(--rule)}
   .alerts .note{margin-top:16px}
+  .label-why{margin-top:40px;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:start;background:var(--surface);border:1px solid var(--hairline);border-radius:var(--r-card);padding:32px 36px}
+  .label-why h3{font-size:22px;margin-bottom:10px}
+  .label-why .ticks li{padding:12px 0;align-items:center}
+  .linked{margin-top:48px}
+  .linked .head{margin-bottom:8px}
+  .linked h3{font-size:24px;margin-bottom:8px}
+  .linked-list{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
+  .linked-list li:nth-last-child(2){border-bottom:none}
+  .ais{margin-top:40px}
+  .forecast{margin-top:28px;display:flex;gap:20px;align-items:flex-start;background:var(--surface);border:1px solid var(--hairline);border-radius:var(--r-card);padding:24px 28px}
+  .forecast h3{font-size:18px;margin-bottom:6px}
+  .timesheets{margin-top:40px}
   /* pricing */
   .price-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
   .price{background:var(--surface);border:1px solid var(--hairline);border-radius:var(--r-card);padding:28px}
@@ -251,7 +263,7 @@
 
   .hero-grid>*,.records>*,.contact>*,.about>*,.gallery>*,.modules>*{min-width:0}
   @media (max-width:980px){
-    .hero-grid,.records,.contact,.about,.alerts{grid-template-columns:1fr}
+    .hero-grid,.records,.contact,.about,.alerts,.label-why,.linked-list{grid-template-columns:1fr}
     .hero-grid{gap:28px}
     .modules,.price-grid,.why-grid{grid-template-columns:1fr 1fr}
     .field-grid,.steps{grid-template-columns:1fr 1fr}
@@ -440,6 +452,7 @@
           <li>Inductions run on a phone and signed</li>
           <li>Certificates, licences, training and medicals, with what's due</li>
           <li>Leave, check-ins and performance reviews</li>
+          <li>Timesheets: scan in at the door, approve, export for payroll</li>
           <li>Gear issued and returned</li>
           <li>Vacancies, applicants and offers</li>
         </ul>
@@ -489,7 +502,62 @@
   </div>
 </section>
 
-<section id="setup">
+<section id="scale">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Built for the whole business</span>
+      <h2>There's more to the business than the boats</h2>
+      <p>Your operation is the office, the shore crew, the caf&eacute; on board, the bookings, the vehicles and the shed as much as the vessels. TVM runs all of it in one app, with the same people, teams and records across every part.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.2c3 .2 5.5 2.6 5.5 5.8"/></svg></span><h3>Every team, not just the crew</h3><p>Office, shore and sea staff in one place, grouped into your own teams and departments. Each person has one record across the app, and sees only the modules their role needs.</p></div>
+      <div class="why"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></span><h3>The rest of the operation</h3><p>Run a caf&eacute; on board with Food Compliance, departures with Schedule, shifts with Roster, and your shop and enquiries with Commerce.</p></div>
+      <div class="why"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 12l9 4 9-4"/><path d="M3 17l9 4 9-4"/></svg></span><h3>Every kind of asset</h3><p>Vehicles, trailers, plant, buildings and gear alongside the boats. Moorings and farm leases can be drawn on the map as lines or areas.</p></div>
+      <div class="why"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><h3>Grows without the price creeping</h3><p>Add a vessel, a site or ten more staff and your price stays the same. Switch on another module when the business needs it.</p></div>
+      <div class="why"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3z"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span><h3>One set of records</h3><p>Safety, staff, asset and food records in one place, so an audit, an incident or a new manager doesn't mean searching five systems.</p></div>
+      <div class="why"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></span><h3>Everyone in the loop</h3><p>News for the whole company in the Company Feed, a push when someone mentions you, and alerts to the people who need them.</p></div>
+    </div>
+    <div class="linked">
+      <div class="head">
+        <h3>Modules that know each other</h3>
+        <p>These aren't separate apps bolted together. Each module knows what the others hold, so you enter something once and it counts everywhere it matters.</p>
+      </div>
+      <ul class="ticks linked-list"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><h4>HR knows who skippers what</h4><p>Set the certificates a role needs, such as Skipper, and they go onto the list of everyone in that role. The vessel's crew list warns when someone isn't ready for the role they're down for.</p></div></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><h4>Trips build each person's sea time</h4><p>Every trip in Asset Manager adds to the skipper's and crew's sea time on their HR page, by vessel and by role, ready to export for a logbook or testimonial.</p></div></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><h4>Schedule knows who can go</h4><p>When you crew a departure, anyone not ready for the role is flagged before they're picked, and a trip that went with someone not ready says so.</p></div></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><h4>Safety knows your operation</h4><p>A hazard, incident or JSA is logged against the vessel or departure it happened on, picked from the assets that person works with, and shows on that vessel's page.</p></div></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><h4>Food plans sit on the vessel</h4><p>A food plan linked to a vessel shows on its page with what's due today, so the galley's records sit with the boat's.</p></div></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><h4>Alerts go to the right person</h4><p>A certificate running out can alert the person who holds it and whoever looks after their records.</p></div></li></ul>
+    </div>
+    <div class="forecast timesheets">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+      <div><h3>Timesheets, from the door to payroll</h3><p>Print a door code and put it up where people start work. Staff scan it with their phone to start a shift and scan again to finish, with the break taken off automatically; a scan made away from the door is kept and flagged. Scheduled shifts fill themselves in, and hours typed in by hand are marked. Each pay period staff submit, their team leader approves or sends it back, and you export the approved hours, with your payroll codes for each kind of work, as a spreadsheet for payroll.</p></div>
+    </div>
+    <div class="label-why">
+      <div>
+        <h3>Why pay a maritime price for asset management?</h3>
+        <p>Ask what the maritime label is adding. A list of vessels with their jobs, faults and certificates is asset management, and it shouldn't cost more for every boat you add. TVM does that for every asset you own, then adds what is genuinely maritime:</p>
+      </div>
+      <ul class="ticks">
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>MOSS and MTOP checks, surveys and audit packs</span></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Drills, trips, skippers, crew and sea time</span></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Crew certificates and licences with renewals</span></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Live AIS positions and tracks</span></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Your marine forecast beside your trips</span></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Night watch for a dark wheelhouse</span></li>
+      </ul>
+    </div>
+    <figure class="ais">
+      <div class="shot">
+        <div class="bar"><i></i><i></i><i></i><span>Asset Manager &middot; Map &middot; Live positions and tracks</span></div>
+        <img src="screens/ais-tracks.jpg" alt="Tasman Bay on aerial photos with three vessels' AIS tracks coloured by speed: Kōtare heading out from Nelson at 20 knots, Tasman Venture working a mussel farm off Māpua, and Tūī back at Kaiteriteri" width="1600" height="900" loading="lazy">
+        <div class="ph">Screenshot to come</div>
+      </div>
+      <figcaption><b>Live AIS positions and tracks.</b> Each vessel is matched by its MMSI. See where it is now, play back the last 24 hours to 7 days coloured by speed, and see when a vessel was last heard. Example vessels and tracks, made up for this page.</figcaption>
+    </figure>
+    <div class="forecast">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17 9a3.5 3.5 0 0 1 .5 6.97"/><path d="M7 18h10.5"/><path d="M3 21c1.7 0 1.7-1 3.3-1s1.7 1 3.4 1 1.6-1 3.3-1 1.7 1 3.3 1 1.7-1 3.4-1"/></svg></span>
+      <div><h3>Your marine forecast, in the app</h3><p>Paste the link to the forecast you already use, such as PredictWind or a service you subscribe to, and it shows on the trips screen where skippers plan the day. On a phone it opens as a link. Not every service lets its page be shown inside another site, so we check yours with you during setup.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="setup" class="alt">
   <div class="wrap records">
     <div class="head" style="margin-bottom:0">
       <span class="kicker">Set up with you</span>
@@ -505,7 +573,7 @@
   </div>
 </section>
 
-<section id="alerts" class="alt">
+<section id="alerts">
   <div class="wrap">
     <div class="head">
       <span class="kicker">Alerts</span>
@@ -555,7 +623,7 @@
   </div>
 </section>
 
-<section id="app">
+<section id="app" class="alt">
   <div class="wrap">
     <div class="head">
       <span class="kicker">The app</span>
@@ -631,7 +699,7 @@
   </div>
 </section>
 
-<section class="alt">
+<section>
   <div class="wrap">
     <div class="head">
       <span class="kicker">Built for the deck</span>
@@ -661,7 +729,7 @@
   </div>
 </section>
 
-<section id="records">
+<section id="records" class="alt">
   <div class="wrap records">
     <div>
       <div class="head" style="margin-bottom:28px">
@@ -695,7 +763,7 @@
   </div>
 </section>
 
-<section id="pricing" class="alt">
+<section id="pricing">
   <div class="wrap">
     <div class="head">
       <span class="kicker">Pricing</span>
@@ -712,7 +780,7 @@
   </div>
 </section>
 
-<section id="start">
+<section id="start" class="alt">
   <div class="wrap">
     <div class="head">
       <span class="kicker">How it starts</span>
@@ -727,7 +795,7 @@
   </div>
 </section>
 
-<section id="about" class="alt">
+<section id="about">
   <div class="wrap">
     <div class="about">
       <div>
@@ -780,7 +848,7 @@
   </div>
 </section>
 
-<section id="contact">
+<section id="contact" class="alt">
   <div class="wrap contact">
     <div>
       <span class="kicker">Taking pilot operators</span>
@@ -797,7 +865,7 @@
         <select id="interest" name="interest">
           <option>Asset Manager — vessels, trips and maintenance</option>
           <option>Safety — hazards, risks and incidents</option>
-          <option>HR — staff records, training and certificates</option>
+          <option>HR — staff records, training, certificates and timesheets</option>
           <option>Food Compliance — a café or galley on board</option>
           <option>Schedule and Roster</option>
           <option>Not sure yet</option>
