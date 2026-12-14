@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOSS audit checklist: getting ready for a Maritime NZ audit · Tasman Vessel Management</title>
+<meta name="description" content="A plain-English checklist for New Zealand commercial vessel operators getting ready for a MOSS audit: your operator plan (MTOP), survey and maintenance plans, safety equipment, crew certificates, trip reports, logs and incidents, with the Maritime Rule Part 19 reference for each.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MOSS audit checklist for NZ commercial vessel operators">
+<meta property="og:description" content="What a Maritime NZ MOSS audit looks at, and what to have ready, with the Part 19 rule for each item.">
+<meta property="og:image" content="https://tasmanvesselmanagement.co.nz/assets/tvm-lockup-horizontal-dark.png">
+<meta property="og:url" content="https://tasmanvesselmanagement.co.nz/moss-audit-checklist.html">
+<meta name="theme-color" content="#0B1F33">
+<link rel="canonical" href="https://tasmanvesselmanagement.co.nz/moss-audit-checklist.html">
+<link rel="icon" type="image/svg+xml" href="assets/tvm-app-icon-small.svg">
+<link rel="apple-touch-icon" href="assets/tvm-app-icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600&family=Schibsted+Grotesk:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  /* Same brand kit as the main page: Night Passage. No shadows; structure from 1px hairlines. */
+  :root{
+    --canvas:#0B1F33; --deep:#0A1B2C; --panel:#0E2739; --surface:#12324A; --raised:#17405C;
+    --hairline:#23506F; --rule:#1B3A52; --dash:#3B6484;
+    --accent:#67E8F9; --accent-hover:#A5F0FA; --on-accent:#072130;
+    --amber-text:#FBBF24;
+    --text:#F8FAFC; --text-2:#A9BDCE; --muted:#7B93A8; --data:#C6D6E4;
+    --r-control:10px; --r-card:16px;
+    --display:'Instrument Sans',system-ui,sans-serif;
+    --body:'Schibsted Grotesk',system-ui,sans-serif;
+    --mono:'Spline Sans Mono',ui-monospace,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  [id]{scroll-margin-top:88px}
+  body{background:var(--canvas);color:var(--text-2);font:400 17px/1.65 var(--body);-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-0.02em;color:var(--text);line-height:1.15}
+  a{color:var(--accent)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  ::selection{background:var(--accent);color:var(--on-accent)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  .kicker{font:500 12px/1.4 var(--mono);letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;display:block}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:var(--r-control);
+       font:600 13px/1 var(--body);letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:1px solid var(--accent);transition:background .15s}
+  .btn-primary{background:var(--accent);color:var(--on-accent)}
+  .btn-primary:hover{background:var(--accent-hover)}
+  .btn-secondary{background:transparent;color:var(--accent)}
+  .btn-secondary:hover{background:rgba(103,232,249,0.10)}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(11,31,51,0.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--hairline)}
+  nav.wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .brand img{width:40px;height:40px;display:block}
+  .brand b{font:600 18px/1.1 var(--display);letter-spacing:-0.01em;color:var(--text)}
+  .brand small{display:block;font:500 10px/1.4 var(--mono);letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+  .nav-cta{min-height:44px;padding:0 18px}
+
+  .layout{display:grid;grid-template-columns:240px minmax(0,760px);gap:64px;padding:64px 24px 96px;max-width:1180px;margin:0 auto}
+  .layout>*{min-width:0}
+  .toc{position:sticky;top:104px;align-self:start;font-size:14px}
+  .toc b{display:block;font:500 11px/1.4 var(--mono);letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+  .toc a{display:block;color:var(--text-2);text-decoration:none;padding:6px 0 6px 12px;border-left:1px solid var(--hairline)}
+  .toc a:hover{color:var(--text);border-color:var(--accent)}
+
+  article h1{font-size:clamp(34px,4.4vw,52px);font-weight:500;margin-bottom:20px}
+  .lede{font-size:19px;color:var(--text-2);margin-bottom:24px}
+  .meta{font:400 13px/1.6 var(--mono);color:var(--muted);border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline);padding:12px 0;margin-bottom:40px}
+  article h2{font-size:clamp(24px,2.8vw,32px);font-weight:500;margin:64px 0 16px;padding-top:32px;border-top:1px solid var(--hairline)}
+  article h3{font-size:19px;margin:28px 0 10px}
+  article p+p{margin-top:14px}
+  article ul.plain{margin:12px 0 0 20px}
+  article ul.plain li{margin-top:6px}
+  strong{color:var(--text);font-weight:600}
+
+  .note{background:var(--panel);border:1px solid var(--hairline);border-radius:var(--r-card);padding:20px 24px;font-size:15px;margin:24px 0}
+  .note strong{display:block;margin-bottom:4px}
+
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0}
+  .fact{background:var(--surface);border:1px solid var(--hairline);border-radius:var(--r-card);padding:18px 20px}
+  .fact .big{font:500 24px/1.2 var(--display);color:var(--text)}
+  .fact p{font-size:14px;margin-top:6px}
+  .fact .ref{margin-top:8px}
+
+  .check{list-style:none;margin-top:12px;border:1px solid var(--hairline);border-radius:var(--r-card);overflow:hidden}
+  .check li{display:grid;grid-template-columns:22px 1fr;gap:14px;padding:14px 20px;border-top:1px solid var(--rule);font-size:16px}
+  .check li:first-child{border-top:none}
+  .check li::before{content:"";width:18px;height:18px;margin-top:4px;border:1.5px solid var(--accent);border-radius:5px}
+  .ref{display:inline-block;font:500 11.5px/1.4 var(--mono);color:var(--muted);letter-spacing:0.02em;margin-left:6px;white-space:nowrap}
+
+  .tvm{background:var(--surface);border:1px solid var(--accent);border-radius:var(--r-card);padding:28px;margin-top:64px}
+  .tvm h2{margin:0 0 12px;padding:0;border:none}
+  .tvm ul{list-style:none;margin:16px 0 24px}
+  .tvm li{padding:8px 0;border-top:1px solid var(--hairline);font-size:16px}
+  .tvm .ctas{display:flex;gap:14px;flex-wrap:wrap}
+
+  .sources{font-size:15px}
+  .sources li{margin-top:10px}
+  .sources .ref{margin-left:0;display:block;white-space:normal}
+
+  footer{border-top:1px solid var(--hairline);padding:32px 0;font-size:14px;color:var(--muted)}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  footer a{color:var(--muted)}
+  footer a:hover{color:var(--text)}
+  .foot-links{display:flex;gap:20px}
+  .powered{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--muted)}
+  .blnk{font:500 15px/1 'DM Mono',ui-monospace,monospace;color:#f5f0e8;background:#0e0e0e;border:1px solid #2a2a2a;border-radius:8px;padding:7px 12px}
+
+  @media (max-width:980px){
+    .layout{grid-template-columns:minmax(0,1fr);gap:32px;padding-top:40px}
+    .toc{position:static}
+    .facts{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){ .brand small{display:none} .nav-cta{display:none} .ref{white-space:normal} }
+  @media print{
+    header,.toc,.tvm,footer,.no-print{display:none}
+    body{background:#fff;color:#222;font-size:12pt}
+    h1,h2,h3,strong{color:#000}
+    .layout{display:block;padding:0}
+    .note,.fact,.check{background:#fff;border-color:#bbb}
+    .check li{border-color:#ddd}
+    .check li::before{border-color:#000}
+    .ref,.meta{color:#555}
+    a{color:#000}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "MOSS audit checklist: getting ready for a Maritime NZ audit",
+ "description": "What a Maritime NZ MOSS audit looks at, and what to have ready, with the Maritime Rule Part 19 reference for each item.",
+ "inLanguage": "en-NZ",
+ "dateModified": "2026-12-14",
+ "author": {"@type": "Organization", "name": "Tasman Vessel Management", "url": "https://tasmanvesselmanagement.co.nz/"},
+ "publisher": {"@type": "Organization", "name": "Tasman Vessel Management", "logo": {"@type": "ImageObject", "url": "https://tasmanvesselmanagement.co.nz/assets/tvm-app-icon-180.png"}},
+ "mainEntityOfPage": "https://tasmanvesselmanagement.co.nz/moss-audit-checklist.html"
+}
+</script>
+</head>
+<body>
+
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="./"><img src="assets/tvm-app-icon-small.svg" alt=""><span><b>Tasman Vessel Management</b><small>Powered by blnk</small></span></a>
+    <a class="btn btn-secondary nav-cta" href="./#contact">Register interest</a>
+  </nav>
+</header>
+
+<div class="layout">
+  <nav class="toc" aria-label="On this page">
+    <b>On this page</b>
+    <a href="#basics">MOSS in brief</a>
+    <a href="#when">When you'll be audited</a>
+    <a href="#plan">Your operator plan</a>
+    <a href="#ships">Each vessel's documents</a>
+    <a href="#maintenance">Maintenance</a>
+    <a href="#procedures">Procedures and drills</a>
+    <a href="#crew">Crew and certificates</a>
+    <a href="#trips">Trips and logs</a>
+    <a href="#incidents">Incidents and improvement</a>
+    <a href="#day">On the day</a>
+    <a href="#after">After the audit</a>
+    <a href="#sources">Sources</a>
+  </nav>
+
+  <article>
+    <span class="kicker">Guide · MOSS</span>
+    <h1>MOSS audit checklist: getting ready for a Maritime NZ audit</h1>
+    <p class="lede">A plain-English checklist for New Zealand commercial vessel operators. It covers what a MOSS audit looks at and what to have ready on the day, with the Maritime Rule Part 19 reference beside each item so you can check the rule yourself.</p>
+    <p class="meta">Checked against Maritime NZ's rules and guidance on 14 December 2026 · Maritime Rules Part 19, consolidation of 21 April 2025</p>
+
+    <div class="note">
+      <strong>This is a guide, not the rules.</strong>
+      The maritime rules are the law, and Maritime NZ updates its guidance. Check the current rules and your own Maritime Transport Operator Certificate's conditions, and talk to Maritime NZ or your surveyor about your operation. Every source we used is listed <a href="#sources">at the end</a>.
+    </div>
+
+    <h2 id="basics">MOSS in brief</h2>
+    <p>The <strong>Maritime Operator Safety System (MOSS)</strong> has applied to commercial vessel operators since 1 July 2014, replacing Safe Ship Management. It's set out in <strong>Maritime Rule Part 19</strong>.</p>
+    <p>Anyone running a maritime transport operation needs a current <strong>Maritime Transport Operator Certificate (MTOC)</strong> <span class="ref">Part 19, r 19.3</span>. To get one, you write a <strong>Maritime Transport Operator Plan (MTOP)</strong>: the written description of your safety system, and how you identify and manage the risks in your operation <span class="ref">r 19.41, 19.42</span>.</p>
+    <div class="facts">
+      <div class="fact"><div class="big">Up to 10 years</div><p>How long an MTOC can be issued for.</p><span class="ref">r 19.24(1)</span></div>
+      <div class="fact"><div class="big">Up to 9 months</div><p>How long a certificate stays current past its expiry while Maritime NZ decides a renewal you applied for in time.</p><span class="ref">r 19.24(3)</span></div>
+      <div class="fact"><div class="big">3 months</div><p>How far ahead Maritime NZ recommends applying for a new MTOC.</p><span class="ref">MTOC good practice guide</span></div>
+    </div>
+    <p>An audit checks that you're doing what your MTOP says, and that your MTOP still meets the rules. The checklists below cover each area Maritime NZ checks.</p>
+
+    <h2 id="when">When you'll be audited</h2>
+    <p>Audit timing is set by your <strong>risk profile</strong>: Maritime NZ's view of your safety culture, compliance history, operating practice, experience and capability, and how your organisation is run. Your first audit can fall anywhere from <strong>1 to 24 months</strong> after your MTOC is first issued, then <strong>2 to 48 months</strong> after the previous one. The score is updated at each audit, so higher-risk operators are audited more often and how one audit goes affects when the next one comes.</p>
+
+    <h2 id="plan">Your operator plan (MTOP)</h2>
+    <ul class="check">
+      <li><span>Your MTOP is the <strong>current version</strong>, and it describes how you actually operate today. It still meets the rules and is still being applied. <span class="ref">r 19.61(a), (b)</span></span></li>
+      <li><span>The <strong>four areas of responsibility</strong> name a real person each: overall control of the operation; resourcing it; crew training and competency assessment; and operational decisions, including maintenance scheduling and internal quality checks. One person can hold all four in a small operation. <span class="ref">Appendix 1.1.2</span></span></li>
+      <li><span>Any change to your <strong>operator details</strong> (the operator's name, the four responsible people, your primary harbours or ports, your categories and activities) was <strong>approved by Maritime NZ before</strong> you made it. <span class="ref">r 19.61(d), Appendix 1.1</span></span></li>
+      <li><span>Every other amendment (vessels, personnel, procedures, information management) is <strong>signed and dated</strong>. <span class="ref">r 19.61(e)</span></span></li>
+      <li><span>A <strong>current, complete copy</strong> of the MTOP, including each vessel's safe operating procedures, is kept <strong>on shore</strong>. <span class="ref">r 19.61(h)</span></span></li>
+      <li><span>Your <strong>MTOC</strong> is displayed at your place of business, or a copy is available on request. <span class="ref">r 19.25</span></span></li>
+      <li><span>The MTOP has <strong>attached</strong>: each vessel's current Certificate of Survey; its approved survey plan, maintenance plan, safety equipment list and spare parts list; and, for a newly built vessel, its Initial Survey Portfolio and survey reports. <span class="ref">r 19.41(c)–(f)</span></span></li>
+      <li><span>Any <strong>exemption</strong> Maritime NZ has granted you, and any other certificate relevant to the operation, is in the MTOP. <span class="ref">Appendix 1.6</span></span></li>
+      <li><span>You told Maritime NZ when a vessel <strong>joined or left</strong> the operation. <span class="ref">r 19.62(3)(a)</span></span></li>
+    </ul>
+
+    <h2 id="ships">Each vessel's documents</h2>
+    <ul class="check">
+      <li><span>A <strong>valid Certificate of Survey</strong>, plus any other certificates the rules require for that vessel. No vessel operates without them. <span class="ref">r 19.62(1)</span></span></li>
+      <li><span>The Certificate of Survey details are <strong>displayed prominently on board</strong> for vessels 6 m and over. Under 6 m, they're available on request. <span class="ref">r 19.65</span></span></li>
+      <li><span>A <strong>survey plan approved by your surveyor</strong>. Any amendment the surveyor didn't require has their prior written approval. <span class="ref">r 19.43</span></span></li>
+      <li><span>Surveys are on time: between <strong>24 and 36 months</strong> after the Certificate of Survey was issued, and within <strong>6 months before it expires</strong>, unless your approved survey plan sets other intervals. <span class="ref">r 19.63</span></span></li>
+      <li><span>Any <strong>major repair or modification</strong>, or change to the vessel's scope of certification, was approved by a surveyor. <span class="ref">r 19.64(b)</span></span></li>
+      <li><span>Every <strong>deficiency your surveyor raised</strong> has been fixed to their satisfaction. Critical deficiencies must be fixed before the vessel departs. <span class="ref">r 19.64(c); Surveying under MOSS, 3.2</span></span></li>
+      <li><span>The vessel is run <strong>within the scope of certification</strong> on its Certificate of Survey: its operating limits, minimum crew, and maximum passengers, people on board and cargo. <span class="ref">r 19.64(d)</span></span></li>
+    </ul>
+    <p>A Certificate of Survey only stays valid while the survey plan and maintenance plan are being followed, so the next section matters for your certificates too <span class="ref">r 19.64(a)</span>.</p>
+
+    <h2 id="maintenance">Maintenance</h2>
+    <ul class="check">
+      <li><span>A <strong>maintenance plan for each vessel</strong> that covers the hull, decks and superstructure, machinery, equipment and critical shipboard systems, and that you're <strong>applying</strong>. <span class="ref">r 19.45(1)</span></span></li>
+      <li><span>Every amendment to the maintenance plan is <strong>signed and dated</strong>. Unlike the survey plan, it doesn't need surveyor approval. <span class="ref">r 19.45(2); Developing a maintenance plan, 2.6</span></span></li>
+      <li><span>The plan schedules checks and maintenance for <strong>at least the next five years</strong>: voyage checks, plus monthly and annual items. <span class="ref">Developing a maintenance plan, 1.2, 2.1</span></span></li>
+      <li><span>A <strong>maintenance log</strong> shows what was done, who did it, any further action found, and when that was completed. <span class="ref">Developing a maintenance plan, 1.2, 2.5</span></span></li>
+      <li><span>The plan was updated after any <strong>major repair or modification</strong>, a change in scope of certification, or an increase in passenger capacity. <span class="ref">Developing a maintenance plan, 2.6</span></span></li>
+      <li><span>A current list of your <strong>maintenance providers and shore-side contractors</strong>. <span class="ref">Developing a maintenance plan, 2.7</span></span></li>
+      <li><span>A <strong>safety equipment list</strong> and a <strong>spare parts list</strong> for each vessel. Each is carried on board where practicable, and the gear on them is actually carried. <span class="ref">r 19.46; r 19.61(g)</span></span></li>
+    </ul>
+
+    <h2 id="procedures">Safe operating and emergency procedures</h2>
+    <ul class="check">
+      <li><span>Each vessel carries a <strong>current, complete copy of its safe operating procedures</strong> in a readily accessible place. <span class="ref">r 19.62(2)(c)</span></span></li>
+      <li><span><strong>Harm prevention procedures</strong> cover the safe carriage of cargo, passengers and goods; the vessel's scope and intended uses, including any non-commercial use; the safe operation of machinery and equipment; occupational health, including fatigue and drug and alcohol policies where they apply; protecting the environment; your operating conditions; and emergency preparedness. <span class="ref">Appendix 1.4.1.1</span></span></li>
+      <li><span><strong>Emergency procedures</strong> cover fire; pollution; person overboard; medical emergency; mechanical failure, including loss of propulsion or steering; dangerous goods incidents, if you carry them; a stricken vessel (grounding, collision, capsize or sinking); and an overdue vessel. <span class="ref">Appendix 1.4.1.2</span></span></li>
+      <li><span>Crew have been <strong>trained in the procedures</strong>, in a form they understand. <span class="ref">r 19.42(4); Appendix 1.5.2</span></span></li>
+      <li><span>If a vessel is ever used privately, your procedures cover its <strong>non-commercial use</strong>. <span class="ref">r 19.4</span></span></li>
+    </ul>
+
+    <h2 id="crew">Crew and certificates</h2>
+    <ul class="check">
+      <li><span>A record of everyone who needs a <strong>certificate of competency</strong>, with their experience, training and qualifications, and each certificate's scope, validity and currency. <span class="ref">Appendix 1.3.1; r 19.66(a)</span></span></li>
+      <li><span>A procedure for <strong>checking qualifications stay current</strong>, and evidence you follow it, so no one's certificate has quietly lapsed. <span class="ref">Appendix 1.5.3</span></span></li>
+      <li><span>Records of people who have <strong>left</strong> are kept for <strong>one year</strong> after they stopped doing duties that need a certificate. <span class="ref">r 19.66(b)</span></span></li>
+    </ul>
+
+    <h2 id="trips">Trip reports and logs</h2>
+    <ul class="check">
+      <li><span>The MTOP names the <strong>shore-based people</strong> who manage trip reports and emergency responses, with their contact details. <span class="ref">Appendix 1.3.2</span></span></li>
+      <li><span>A procedure for <strong>logging and managing trip reports</strong>. A trip report tells your shore contact where you're departing from and when, where you're going, how many people are on board, and when to expect you to make contact next. <span class="ref">Appendix 1.5.5; r 19.2</span></span></li>
+      <li><span>Each vessel's <strong>log</strong> is kept up and carried on board, readily accessible, and records any non-commercial use. Recreational bareboat charters are excepted. <span class="ref">r 19.66(c)</span></span></li>
+    </ul>
+
+    <h2 id="incidents">Incidents, hazards and improvement</h2>
+    <ul class="check">
+      <li><span>A procedure for <strong>reporting accidents and incidents</strong>, and records that show it's used. <span class="ref">Appendix 1.5.4</span></span></li>
+      <li><span>You know what must be <strong>notified to Maritime NZ</strong>: accidents, incidents and mishaps under section 31 of the Maritime Transport Act 1994, and notifiable events under section 56 of the Health and Safety at Work Act 2015. <span class="ref">Annual Report 2025/26, glossary; Maritime NZ reporting summaries</span></span></li>
+      <li><span>Your hazards and risks are <strong>identified and managed</strong>, including all reasonably foreseeable hazards and protection of the environment, and your controls actually work. <span class="ref">r 19.42(1)–(3)</span></span></li>
+      <li><span>A procedure for <strong>storing, reviewing, continuously improving and distributing</strong> the MTOP, with evidence of reviews and what changed as a result. <span class="ref">Appendix 1.5.1</span></span></li>
+    </ul>
+
+    <h2 id="day">On the day</h2>
+    <p>The Maritime Officer reviews your MTOP, records and vessel documents, and talks with the people named in it. To be ready:</p>
+    <ul class="plain">
+      <li>Make sure you, and the responsible people named in your MTOP, are available and know their roles.</li>
+      <li>Have the latest MTOP and up-to-date records easy to get to, with somewhere to sit and go through them.</li>
+      <li>Be ready for crew to demonstrate an emergency procedure, such as a drill, on the vessel.</li>
+      <li>Tell your crew what the audit is about, and that they may be asked questions.</li>
+    </ul>
+
+    <h2 id="after">After the audit</h2>
+    <p>An audit can find <strong>non-conformities</strong>, which you must fix with corrective action and report back to Maritime NZ on, and <strong>observations</strong>, which are suggestions for improvement. In 2025/26, Maritime NZ ran over 400 audits of domestic commercial operators and recorded 268 non-conformities and 1,088 observations, down from 366 and 1,116 the year before <span class="ref">Annual Report 2025/26, p 41</span>.</p>
+    <p>Close out non-conformities by the date you're given. When you apply to renew your MTOC, you declare that your MTOP is up to date, that every amendment needing Maritime NZ approval was approved, and that <strong>all non-conformities from audits are fully resolved</strong> <span class="ref">r 19.21(3)</span>. When deciding a renewal, Maritime NZ can also weigh your audit history, what you did about findings, and changes that should have been made to your MTOP but weren't <span class="ref">r 19.21A(2)</span>.</p>
+
+    <section class="tvm" aria-label="How Tasman Vessel Management helps">
+      <h2>Keeping it ready, not getting it ready</h2>
+      <p>Most of this checklist is records: dates, signatures and proof that things were done. Tasman Vessel Management keeps them on the phones your crew already carry, so the audit pack is there when you need it.</p>
+      <ul>
+        <li>Surveys, drills, checks and compliance dates per vessel, with warnings before they're due</li>
+        <li>Faults, maintenance and engine-hour services, logged as they're done</li>
+        <li>Trips: who's in charge, who's on board, where from, and sea time</li>
+        <li>Crew certificates, licences and training, with what's due</li>
+        <li>Hazards, incidents and a risk register, reported from a phone</li>
+        <li>An audit pack for a period, as one PDF</li>
+      </ul>
+      <div class="ctas">
+        <a class="btn btn-primary" href="./#contact">Register your interest</a>
+        <a class="btn btn-secondary" href="./#modules">See the modules</a>
+      </div>
+    </section>
+
+    <h2 id="sources">Sources</h2>
+    <p>Everything above is drawn from these Maritime NZ publications. Rule numbers refer to Maritime Rules Part 19 unless marked otherwise.</p>
+    <ol class="plain sources">
+      <li><a href="https://www.maritimenz.govt.nz/media/5t4dsi1q/part19-maritime-rulepdf.pdf" rel="noopener">Maritime Rules Part 19: Maritime Transport Operator – Certification and Responsibilities</a><span class="ref">Consolidation, 21 April 2025 (PDF)</span></li>
+      <li><a href="https://www.maritimenz.govt.nz/commercial/safety/moss/moss-audits/" rel="noopener">MOSS audits</a><span class="ref">Maritime NZ web page</span></li>
+      <li><a href="https://www.maritimenz.govt.nz/media/vcgo4ufc/applying-for-an-mtoc-guideline.pdf" rel="noopener">Applying for a Maritime Transport Operator Certificate: good practice guide</a><span class="ref">PDF</span></li>
+      <li><a href="https://www.maritimenz.govt.nz/media/x1yoezxj/maintenance-plan-guidance.pdf" rel="noopener">Developing a maintenance plan</a><span class="ref">Version 3.0, February 2014 (PDF)</span></li>
+      <li><a href="https://www.maritimenz.govt.nz/media/yzyljvfe/surveying-under-moss-mnz-guideline.pdf" rel="noopener">Surveying under MOSS</a><span class="ref">July 2019 (PDF)</span></li>
+      <li><a href="https://www.maritimenz.govt.nz/commercial/safety/notifications/reporting-summaries/" rel="noopener">Accident, incident and mishap notification summaries</a><span class="ref">Maritime NZ web page</span></li>
+      <li><a href="https://www.maritimenz.govt.nz/media/wtieyokc/mar1519-ar-2026-15v-read-online-version.pdf" rel="noopener">Maritime New Zealand Annual Report 2025/26</a><span class="ref">PDF</span></li>
+    </ol>
+    <h3>Further reading from Maritime NZ</h3>
+    <ul class="plain sources">
+      <li><a href="https://www.maritimenz.govt.nz/commercial/safety/moss/moss-resources-and-tools/" rel="noopener">MOSS resources and tools</a><span class="ref">Maritime NZ's MTOP guidance and template, survey plan template, spare parts list template and other forms</span></li>
+      <li><a href="https://www.maritimenz.govt.nz/commercial/safety/moss/entering-into-moss/developing-an-operator-plan/" rel="noopener">Developing a Maritime Transport Operator Plan (MTOP)</a><span class="ref">Maritime NZ web page</span></li>
+      <li><a href="https://www.maritimenz.govt.nz/commercial/safety/moss/staying-compliant-in-moss/" rel="noopener">Staying compliant in MOSS</a><span class="ref">Maritime NZ web page</span></li>
+    </ul>
+    <p style="margin-top:20px;font-size:15px">Maritime NZ's own pages are the place to start for anything not covered here: <a href="https://www.maritimenz.govt.nz/" rel="noopener">maritimenz.govt.nz</a>.</p>
+  </article>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Tasman Vessel Management, part of blnk · New Zealand</div>
+    <div class="foot-links"><a href="./">Home</a><a href="https://blnk.nz/privacy" target="_blank" rel="noopener">Privacy</a><a href="https://blnk.nz/terms" target="_blank" rel="noopener">Terms</a></div>
+    <a class="powered" href="https://blnk.nz" target="_blank" rel="noopener">Powered by <span class="blnk">b_ blnk</span></a>
+  </div>
+</footer>
+
+</body>
+</html>
