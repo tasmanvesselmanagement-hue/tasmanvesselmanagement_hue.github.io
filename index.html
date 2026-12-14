@@ -238,25 +238,6 @@
   .form .btn{width:100%;margin-top:4px}
   #form-status{font-size:14px;margin-top:12px;color:var(--text-2)}
   .form-note{font-size:13px !important;margin-top:8px;color:var(--muted)}
-  .about{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start}
-  .about h2{font-size:clamp(28px,3.4vw,40px);font-weight:500;margin-bottom:16px}
-  .about p{font-size:17px}
-  .about .ticks p{font-size:15px}
-  .about-blnk{margin-top:64px;padding-top:48px;border-top:1px solid var(--hairline)}
-  .about-blnk h3{font-size:clamp(22px,2.4vw,28px);font-weight:500;margin-bottom:16px}
-  .about-intro{max-width:780px}
-  .about-intro h2{font-size:clamp(28px,3.4vw,40px);font-weight:500;margin-bottom:16px}
-  .about-intro p{font-size:17px}
-  .story{display:grid;grid-template-columns:300px 1fr;gap:48px;align-items:start;margin-top:48px;padding-top:40px;border-top:1px solid var(--hairline)}
-  .story-head{display:flex;gap:16px;align-items:center}
-  .story-head h3{font-size:22px;margin-bottom:2px}
-  .story-head .role{display:block;font:500 12px/1.4 var(--mono);letter-spacing:0.06em;text-transform:uppercase;color:var(--accent)}
-  .avatars{display:flex;flex-shrink:0}
-  .avatars .avatar+.avatar{margin-left:-12px}
-  .story-body p{font-size:17px}
-  .story-body p+p{margin-top:16px}
-  .story-body .story-link{font-size:15px}
-  .avatar{flex-shrink:0;width:48px;height:48px;border-radius:999px;display:grid;place-items:center;background:var(--raised);border:1px solid var(--accent);color:var(--accent);font:600 18px/1 var(--display)}
   .foot-links{display:flex;gap:20px}
   footer a{color:var(--muted)}
   footer a:hover{color:var(--text)}
@@ -265,12 +246,10 @@
   footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
   .powered{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--muted)}
   .blnk{font:500 15px/1 'DM Mono',ui-monospace,monospace;color:#f5f0e8;background:#0e0e0e;border:1px solid #2a2a2a;border-radius:8px;padding:7px 12px}
-  .blnk-inline{font-family:'DM Mono',ui-monospace,monospace;font-weight:500;color:var(--text)}
 
-  .hero-grid>*,.records>*,.contact>*,.about>*,.gallery>*,.modules>*{min-width:0}
+  .hero-grid>*,.records>*,.contact>*,.gallery>*,.modules>*{min-width:0}
   @media (max-width:980px){
-    .hero-grid,.records,.contact,.about,.alerts,.label-why,.linked-list,.story{grid-template-columns:1fr}
-    .story{gap:20px}
+    .hero-grid,.records,.contact,.alerts,.label-why,.linked-list{grid-template-columns:1fr}
     .hero-grid{gap:28px}
     .modules,.price-grid,.why-grid{grid-template-columns:1fr 1fr}
     .field-grid,.steps{grid-template-columns:1fr 1fr}
@@ -318,7 +297,6 @@
       <a href="#records">Records</a>
       <a href="#pricing">Pricing</a>
       <a href="#start">How it starts</a>
-      <a href="#about">About</a>
     </div>
     <a class="btn btn-secondary nav-cta" href="#contact">Register interest</a>
     <button class="nav-toggle" aria-label="Menu" aria-controls="nav-links" aria-expanded="false">☰</button>
@@ -802,59 +780,7 @@
   </div>
 </section>
 
-<section id="about">
-  <div class="wrap">
-    <div class="about-intro">
-      <span class="kicker">Who we are</span>
-      <h2>Built by people who've done the work</h2>
-      <p>TVM comes from three people who spent their working lives in tourism, hospitality and on the water before building software for it. We've run the shifts, the trips and the audits with the wrong tools, and we've gone looking for better ones. What we found was enterprise software built to fit everyone, so it fitted no one: priced for a big company, set up by consultants, and too complicated for the crew who had to use it.</p>
-    </div>
-
-    <div class="story">
-      <div class="story-head">
-        <span class="avatars" aria-hidden="true"><span class="avatar">A</span><span class="avatar">R</span></span>
-        <div>
-          <h3>AJ and Robbie</h3>
-          <span class="role">Founders · blnk</span>
-        </div>
-      </div>
-      <div class="story-body">
-        <p>AJ and Robbie have 25 years between them inside tourism and hospitality: kayaking guests down rivers in all weather, leading groups through the backcountry, breakfast shifts and Saturday nights running a kitchen section, coordinating logistics and managing operations. They know the early starts and the hard seasons first-hand.</p>
-        <p>blnk is a conversation they'd been having for years, started without a business plan or a pitch deck. It exists because they believe the people still inside tourism and hospitality deserve better tools: not generic software built for any business, and not enterprise platforms with more complexity and cost than a small team needs, but systems built by people who understand the work. Robbie builds the platform: the app, its modules and each operator's own server.</p>
-        <p class="story-link"><a href="https://blnk.nz/builds/field-log-behind-the-mark" target="_blank" rel="noopener">Read AJ and Robbie's story on blnk.nz</a></p>
-      </div>
-    </div>
-
-    <div class="story">
-      <div class="story-head">
-        <span class="avatars" aria-hidden="true"><span class="avatar">S</span></span>
-        <div>
-          <h3>Sam</h3>
-          <span class="role">Founder · TVM</span>
-        </div>
-      </div>
-      <div class="story-body">
-        <p>Sam has spent 18 years on the water and on the mountain: in marine tourism, on ski patrol, and in operations and leadership roles, running teams and keeping people safe. Today Sam works on the regulatory side as a deputy harbourmaster. That's both sides of the table: what a regulator needs to see, and what it takes an operator to have it ready while also running the day.</p>
-        <p>Sam started Tasman Vessel Management to build vessel, maintenance and compliance systems for New Zealand operators working under MOSS, and kept seeing the same thing: operators paying a maritime price for what was mostly asset management, priced for a fleet and too complicated for the crew. Sam and Robbie had worked together before, so TVM puts the two together: Robbie's platform, made for vessel operators and set up by someone who has run the operation and kept its records.</p>
-      </div>
-    </div>
-
-    <div class="about about-blnk">
-      <div>
-        <h3>Made for vessel operators, built on blnk</h3>
-        <p>TVM is the <span class="blnk-inline">blnk</span> platform made for vessel operators. The maritime side comes first, ready for MOSS and your MTOP: surveys and audit packs, drills, trips and sea time, crew certificates and licences, live AIS and your marine forecast. Underneath is the same operations app blnk builds for small teams, so the rest of the business runs in it too.</p>
-        <p style="margin-top:16px"><a href="https://blnk.nz" target="_blank" rel="noopener">Visit blnk.nz</a></p>
-      </div>
-    <ul class="ticks">
-      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><h4>No middleman</h4><p>The app, your deployment and your setup come from the people who build it. There's no reseller between you and them.</p></div></li>
-      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><h4>Small business, not enterprise</h4><p>Sized and priced for a small operator: no per-seat licences, no consultants, nothing you don't use.</p></div></li>
-      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><h4>Privacy and terms</h4><p>blnk's <a href="https://blnk.nz/privacy" target="_blank" rel="noopener">privacy policy</a> and <a href="https://blnk.nz/terms" target="_blank" rel="noopener">terms</a> cover TVM too.</p></div></li>
-    </ul>
-    </div>
-  </div>
-</section>
-
-<section id="contact" class="alt">
+<section id="contact">
   <div class="wrap contact">
     <div>
       <span class="kicker">Taking pilot operators</span>
