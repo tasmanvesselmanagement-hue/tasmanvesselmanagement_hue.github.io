@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Are you audit-ready? A MOSS self-check · Tasman Vessel Management</title>
+<meta name="description" content="A free five-minute self-check for New Zealand commercial vessel operators before a MOSS audit: tick what you have, see your gaps with the Maritime Rule Part 19 reference for each, and print your list.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Are you audit-ready? A MOSS self-check">
+<meta property="og:description" content="Tick what you have, see your gaps, with the Part 19 rule behind each item.">
+<meta property="og:image" content="https://tasmanvesselmanagement.co.nz/assets/tvm-lockup-horizontal-dark.png">
+<meta property="og:url" content="https://tasmanvesselmanagement.co.nz/audit-check.html">
+<meta name="theme-color" content="#0B1F33">
+<link rel="canonical" href="https://tasmanvesselmanagement.co.nz/audit-check.html">
+<link rel="icon" type="image/svg+xml" href="assets/tvm-app-icon-small.svg">
+<link rel="apple-touch-icon" href="assets/tvm-app-icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600&family=Schibsted+Grotesk:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+
+  /* Same brand kit as the main page: Night Passage. No shadows; structure from 1px hairlines. */
+  :root{
+    --canvas:#0B1F33; --deep:#0A1B2C; --panel:#0E2739; --surface:#12324A; --raised:#17405C;
+    --hairline:#23506F; --rule:#1B3A52; --dash:#3B6484;
+    --accent:#67E8F9; --accent-hover:#A5F0FA; --on-accent:#072130;
+    --amber-text:#FBBF24;
+    --text:#F8FAFC; --text-2:#A9BDCE; --muted:#7B93A8; --data:#C6D6E4;
+    --r-control:10px; --r-card:16px;
+    --display:'Instrument Sans',system-ui,sans-serif;
+    --body:'Schibsted Grotesk',system-ui,sans-serif;
+    --mono:'Spline Sans Mono',ui-monospace,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  [id]{scroll-margin-top:88px}
+  body{background:var(--canvas);color:var(--text-2);font:400 17px/1.65 var(--body);-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-0.02em;color:var(--text);line-height:1.15}
+  a{color:var(--accent)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  ::selection{background:var(--accent);color:var(--on-accent)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  .kicker{font:500 12px/1.4 var(--mono);letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;display:block}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:var(--r-control);
+       font:600 13px/1 var(--body);letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:1px solid var(--accent);transition:background .15s}
+  .btn-primary{background:var(--accent);color:var(--on-accent)}
+  .btn-primary:hover{background:var(--accent-hover)}
+  .btn-secondary{background:transparent;color:var(--accent)}
+  .btn-secondary:hover{background:rgba(103,232,249,0.10)}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(11,31,51,0.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--hairline)}
+  nav.wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .brand img{width:40px;height:40px;display:block}
+  .brand b{font:600 18px/1.1 var(--display);letter-spacing:-0.01em;color:var(--text)}
+  .brand small{display:block;font:500 10px/1.4 var(--mono);letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+  .nav-cta{min-height:44px;padding:0 18px}
+
+  .intro{padding:72px 24px 40px;max-width:1180px;margin:0 auto}
+  .intro h1{font-size:clamp(34px,4.6vw,56px);font-weight:500;margin-bottom:20px}
+  .lede{font-size:19px;max-width:680px}
+  .small{font-size:14px;color:var(--muted);margin-top:12px}
+  .check-layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start;max-width:1180px;margin:0 auto;padding:0 24px 96px}
+  .groups{display:grid;gap:28px}
+  .gh{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:10px}
+  .gh h2{font-size:21px}
+  .gcount{font:500 13px/1 var(--mono);color:var(--muted);white-space:nowrap}
+  .items{list-style:none;border:1px solid var(--hairline);border-radius:var(--r-card);overflow:hidden}
+  .items li+li{border-top:1px solid var(--rule)}
+  .items label{display:flex;align-items:flex-start;gap:14px;padding:14px 20px;cursor:pointer;font-size:16px;line-height:1.5}
+  .items label:hover{background:var(--panel)}
+  .items input{flex:none;appearance:none;width:22px;height:22px;margin-top:1px;border:2px solid var(--accent);border-radius:6px;background:transparent;cursor:pointer;display:grid;place-items:center}
+  .items input:checked{background:var(--accent)}
+  .items input:checked::after{content:"";width:6px;height:11px;border:solid var(--on-accent);border-width:0 3px 3px 0;transform:translate(0,-1px) rotate(45deg)}
+  .items input:focus-visible{outline:2px solid var(--amber-text);outline-offset:2px}
+  .items label:has(input:checked){background:var(--surface)}
+  .items label:has(input:checked) .txt{color:var(--text)}
+  .txt{flex:1;min-width:0}
+  .ref{display:inline-block;font:500 12px/1.4 var(--mono);color:var(--muted);margin-left:6px}
+  .kept{flex:none;padding:3px 8px;border-radius:999px;border:1px solid var(--dash);color:var(--data);font:500 11px/1.3 var(--body);white-space:nowrap}
+  aside{position:sticky;top:96px;display:grid;gap:20px}
+  .card{background:var(--surface);border:1px solid var(--hairline);border-radius:var(--r-card);padding:26px 28px}
+  .card.score{border-color:var(--accent)}
+  .card h2{font-size:20px;margin-bottom:8px}
+  .card p{font-size:15px}
+  .big{margin:8px 0 4px;font:500 64px/1 var(--display);letter-spacing:-0.03em;color:var(--text)}
+  .big small{font-size:28px;color:var(--muted)}
+  .verdict{display:block;font:600 18px/1.3 var(--display);color:var(--amber-text)}
+  .verdict.good{color:var(--accent)}
+  .bar{position:relative;height:10px;margin:18px 0 6px;border-radius:5px;background:var(--hairline);overflow:hidden}
+  .bar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:5px;background:var(--amber)}
+  .bar i.good{background:var(--accent)}
+  .card .btn{width:100%;margin-top:14px}
+  .linkbtn{background:none;border:0;padding:0;margin-top:12px;color:var(--muted);font:500 14px/1.4 var(--body);text-decoration:underline;cursor:pointer}
+  .print-head{display:none}
+  footer{border-top:1px solid var(--hairline);padding:32px 0;font-size:14px;color:var(--muted)}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  footer a{color:var(--muted)}
+  footer a:hover{color:var(--text)}
+  .foot-links{display:flex;gap:20px}
+  .powered{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--muted)}
+  .blnk{font:500 15px/1 'DM Mono',ui-monospace,monospace;color:#f5f0e8;background:#0e0e0e;border:1px solid #2a2a2a;border-radius:8px;padding:7px 12px}
+
+  @media (max-width:980px){
+    .check-layout{grid-template-columns:minmax(0,1fr)}
+    aside{position:static;order:-1}
+  }
+  @media (max-width:560px){ .brand small{display:none} .nav-cta{display:none} .items label{flex-wrap:wrap} .kept{margin-left:36px} }
+  @media print{
+    header,footer,aside,.intro,.kept,.no-print{display:none}
+    body{background:#fff;color:#222;font-size:11pt}
+    h1,h2,.gh h2{color:#000}
+    .print-head{display:block;margin-bottom:16px}
+    .check-layout{display:block;padding:0}
+    .items{border-color:#bbb}
+    .items li+li{border-color:#ddd}
+    .items label{padding:8px 12px}
+    .items label:has(input:checked){display:none}
+    .items:not(:has(label:has(input:not(:checked)))){display:none}
+    .group:not(:has(input:not(:checked))){display:none}
+    .items input{border-color:#000}
+    .ref,.gcount{color:#555}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="./"><img src="assets/tvm-app-icon-small.svg" alt=""><span><b>Tasman Vessel Management</b><small>Powered by blnk</small></span></a>
+    <a class="btn btn-secondary nav-cta" href="./#contact">Register interest</a>
+  </nav>
+</header>
+
+<main>
+<div class="intro">
+  <span class="kicker">Free tool · 5 minutes</span>
+  <h1>Are you audit-ready?</h1>
+  <p class="lede">Tick what you have in place. You'll see your score and your gaps, each with the Maritime Rule Part 19 reference behind it, and can print or save the list of what's left.</p>
+  <p class="small">A guide, not the rules. For the detail on each item, read the <a href="moss-audit-checklist.html">MOSS audit checklist</a>. Your ticks stay in this browser; nothing is sent to us.</p>
+</div>
+
+<div class="check-layout">
+  <div class="groups">
+    <div class="print-head"><h1>MOSS audit: still to sort out</h1><p>From tasmanvesselmanagement.co.nz/audit-check.html. Rule numbers are Maritime Rules Part 19 unless marked otherwise.</p></div>
+<section class="group"><div class="gh"><h2>Your operator plan (MTOP)</h2><span class="gcount"></span></div>
+<ul class="items">
+<li><label><input type="checkbox" data-id="i1"><span class="txt">Your MTOP is current, and describes how you operate today <span class="ref">r 19.61(a), (b)</span></span></label></li>
+<li><label><input type="checkbox" data-id="i2"><span class="txt">Each of the four areas of responsibility names a real person <span class="ref">Appendix 1.1.2</span></span></label></li>
+<li><label><input type="checkbox" data-id="i3"><span class="txt">Changes to operator details were approved by Maritime NZ first <span class="ref">r 19.61(d), Appendix 1.1</span></span></label></li>
+<li><label><input type="checkbox" data-id="i4"><span class="txt">Every other amendment is signed and dated <span class="ref">r 19.61(e)</span></span></label></li>
+<li><label><input type="checkbox" data-id="i5"><span class="txt">A complete copy of the MTOP is kept on shore <span class="ref">r 19.61(h)</span></span></label></li>
+</ul></section>
+<section class="group"><div class="gh"><h2>Each vessel&#x27;s documents</h2><span class="gcount"></span></div>
+<ul class="items">
+<li><label><input type="checkbox" data-id="i6"><span class="txt">Every vessel has a valid Certificate of Survey <span class="ref">r 19.62(1)</span></span><span class="kept">Kept in TVM</span></label></li>
+<li><label><input type="checkbox" data-id="i7"><span class="txt">A survey plan approved by your surveyor <span class="ref">r 19.43</span></span></label></li>
+<li><label><input type="checkbox" data-id="i8"><span class="txt">Surveys are on time <span class="ref">r 19.63</span></span><span class="kept">Kept in TVM</span></label></li>
+<li><label><input type="checkbox" data-id="i9"><span class="txt">Every deficiency your surveyor raised is fixed <span class="ref">r 19.64(c)</span></span><span class="kept">Kept in TVM</span></label></li>
+</ul></section>
+<section class="group"><div class="gh"><h2>Maintenance</h2><span class="gcount"></span></div>
+<ul class="items">
+<li><label><input type="checkbox" data-id="i10"><span class="txt">A maintenance plan for each vessel, being followed <span class="ref">r 19.45(1)</span></span><span class="kept">Kept in TVM</span></label></li>
+<li><label><input type="checkbox" data-id="i11"><span class="txt">A maintenance log: what was done, by whom, and when <span class="ref">Developing a maintenance plan, 2.5</span></span><span class="kept">Kept in TVM</span></label></li>
+<li><label><input type="checkbox" data-id="i12"><span class="txt">Safety equipment and spare parts lists for each vessel <span class="ref">r 19.46</span></span></label></li>
+</ul></section>
+<section class="group"><div class="gh"><h2>Procedures and drills</h2><span class="gcount"></span></div>
+<ul class="items">
+<li><label><input type="checkbox" data-id="i13"><span class="txt">Safe operating procedures on board each vessel <span class="ref">r 19.62(2)(c)</span></span></label></li>
+<li><label><input type="checkbox" data-id="i14"><span class="txt">Emergency procedures cover every emergency on the list <span class="ref">Appendix 1.4.1.2</span></span></label></li>
+<li><label><input type="checkbox" data-id="i15"><span class="txt">Crew trained in the procedures, with drills on record <span class="ref">r 19.42(4)</span></span><span class="kept">Kept in TVM</span></label></li>
+</ul></section>
+<section class="group"><div class="gh"><h2>Crew and certificates</h2><span class="gcount"></span></div>
+<ul class="items">
+<li><label><input type="checkbox" data-id="i16"><span class="txt">A record of every certificate of competency and when it expires <span class="ref">Appendix 1.3.1</span></span><span class="kept">Kept in TVM</span></label></li>
+<li><label><input type="checkbox" data-id="i17"><span class="txt">A way to check qualifications stay current <span class="ref">Appendix 1.5.3</span></span><span class="kept">Kept in TVM</span></label></li>
+</ul></section>
+<section class="group"><div class="gh"><h2>Trips and logs</h2><span class="gcount"></span></div>
+<ul class="items">
+<li><label><input type="checkbox" data-id="i18"><span class="txt">Trip reports logged with your shore contact <span class="ref">Appendix 1.5.5</span></span><span class="kept">Kept in TVM</span></label></li>
+<li><label><input type="checkbox" data-id="i19"><span class="txt">Each vessel&#x27;s log kept on board <span class="ref">r 19.66(c)</span></span><span class="kept">Kept in TVM</span></label></li>
+</ul></section>
+<section class="group"><div class="gh"><h2>Incidents and improvement</h2><span class="gcount"></span></div>
+<ul class="items">
+<li><label><input type="checkbox" data-id="i20"><span class="txt">Accidents and incidents reported and recorded <span class="ref">Appendix 1.5.4</span></span><span class="kept">Kept in TVM</span></label></li>
+<li><label><input type="checkbox" data-id="i21"><span class="txt">Hazards identified, with controls that work <span class="ref">r 19.42(1)–(3)</span></span><span class="kept">Kept in TVM</span></label></li>
+<li><label><input type="checkbox" data-id="i22"><span class="txt">MTOP reviews on record, with what changed <span class="ref">Appendix 1.5.1</span></span></label></li>
+</ul></section>
+<section class="group"><div class="gh"><h2>On the day</h2><span class="gcount"></span></div>
+<ul class="items">
+<li><label><input type="checkbox" data-id="i23"><span class="txt">You and the people named in your MTOP are available <span class="ref">On the day</span></span></label></li>
+<li><label><input type="checkbox" data-id="i24"><span class="txt">Crew can demonstrate an emergency procedure, such as a drill <span class="ref">On the day</span></span><span class="kept">Kept in TVM</span></label></li>
+</ul></section>
+  </div>
+
+  <aside>
+    <div class="card score" aria-live="polite">
+      <span class="kicker" style="margin-bottom:0">Your score</span>
+      <div class="big"><span id="done">0</span><small> / 24</small></div>
+      <span class="verdict" id="verdict">Some work to do</span>
+      <div class="bar"><i id="bar"></i></div>
+      <p id="gaps">24 items still to sort out.</p>
+      <button type="button" class="btn btn-primary" id="print">Print or save my list</button>
+      <button type="button" class="linkbtn" id="reset">Start again</button>
+    </div>
+    <div class="card">
+      <h2>Keeping it ready</h2>
+      <p>Items marked <b style="color:var(--data);font-weight:500">Kept in TVM</b> are records the app keeps for you, with alerts before anything lapses.</p>
+      <a class="btn btn-secondary" href="./#contact">Register your interest</a>
+    </div>
+  </aside>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Tasman Vessel Management, part of blnk · New Zealand</div>
+    <div class="foot-links"><a href="./">Home</a><a href="moss-audit-checklist.html">MOSS checklist</a><a href="https://blnk.nz/privacy" target="_blank" rel="noopener">Privacy</a><a href="https://blnk.nz/terms" target="_blank" rel="noopener">Terms</a></div>
+    <a class="powered" href="https://blnk.nz" target="_blank" rel="noopener">Powered by <span class="blnk">b_ blnk</span></a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var KEY = 'tvm-audit-check';
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.items input'));
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  boxes.forEach(function (b) { b.checked = !!saved[b.dataset.id]; });
+  function update() {
+    var done = 0, state = {};
+    boxes.forEach(function (b) { if (b.checked) { done++; state[b.dataset.id] = 1; } });
+    document.querySelectorAll('.group').forEach(function (g) {
+      var all = g.querySelectorAll('input'), n = g.querySelectorAll('input:checked').length;
+      g.querySelector('.gcount').textContent = n + ' of ' + all.length;
+    });
+    var total = boxes.length, pct = Math.round(done / total * 100), gaps = total - done;
+    var verdict = pct === 100 ? 'Ready for your audit' : pct >= 90 ? 'Nearly ready' : pct >= 50 ? 'Getting there' : 'Some work to do';
+    var good = pct >= 90;
+    document.getElementById('done').textContent = done;
+    var v = document.getElementById('verdict'); v.textContent = verdict; v.classList.toggle('good', good);
+    var bar = document.getElementById('bar'); bar.style.width = pct + '%'; bar.classList.toggle('good', good);
+    document.getElementById('gaps').textContent = gaps === 0 ? 'No gaps. Keep the records current and you are set.' : gaps + (gaps === 1 ? ' item' : ' items') + ' still to sort out.';
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  boxes.forEach(function (b) { b.addEventListener('change', update); });
+  document.getElementById('print').addEventListener('click', function () { window.print(); });
+  document.getElementById('reset').addEventListener('click', function () { boxes.forEach(function (b) { b.checked = false; }); update(); });
+  update();
+})();
+</script>
+</body>
+</html>

@@ -169,6 +169,7 @@
   .why h3{font-size:19px;margin:18px 0 8px}
   .why p{font-size:15px}
   .why h3:first-child{margin-top:0}
+  .why-grid.four{grid-template-columns:repeat(4,1fr)}
   .ico{flex-shrink:0;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--raised);border:1px solid var(--hairline);color:var(--accent)}
   .ico svg{width:24px;height:24px}
   .callout{margin-top:20px;display:flex;gap:20px;align-items:center;border:1px solid var(--accent);border-radius:var(--r-card);padding:22px 28px;background:rgba(103,232,249,0.06)}
@@ -211,9 +212,75 @@
   .ais{margin-top:40px}
   .forecast{margin-top:28px;display:flex;gap:20px;align-items:flex-start;background:var(--surface);border:1px solid var(--hairline);border-radius:var(--r-card);padding:24px 28px}
   .forecast h3{font-size:18px;margin-bottom:6px}
-  .timesheets{margin-top:40px}
+  /* banner */
+  .banner{background:var(--accent);color:var(--on-accent)}
+  .banner .wrap{display:flex;align-items:center;justify-content:center;gap:4px 20px;flex-wrap:wrap;min-height:44px;padding-top:2px;padding-bottom:2px;font:600 15px/1.4 var(--display);position:relative}
+  .banner a{color:var(--on-accent);text-underline-offset:3px}
+  .banner button{position:absolute;right:12px;top:50%;margin-top:-22px;width:44px;height:44px;border:0;background:transparent;color:var(--on-accent);cursor:pointer;display:grid;place-items:center;border-radius:var(--r-control)}
+  .banner[hidden]{display:none}
+
+  /* live fleet map */
+  .fleet{position:relative}
+  .fleet img{display:block;width:100%;height:auto}
+  .fleet svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .vlabel{position:absolute;padding:5px 10px;border-radius:8px;background:#fff;border:1.5px solid #1F7A99;color:var(--ink-2);font:400 12px/1.35 var(--body);text-align:center;white-space:nowrap;pointer-events:none}
+  .vlabel b{display:block;color:var(--ink);font-weight:600}
+  .vlabel.k{transform:translate(30px,calc(-100% - 8px))}
+  .vlabel.v{transform:translate(calc(-100% - 18px),6px)}
+  .map-chip{position:absolute;top:14px;right:14px;display:flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;background:rgba(11,31,51,0.88);border:1px solid var(--hairline);color:var(--text);font:500 13px/1 var(--body)}
+  .map-chip i{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+  @keyframes pulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(3.2);opacity:0}}
+  .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2s ease-out infinite}
+  .timeline{display:flex;align-items:center;gap:16px;padding:12px 16px;border-top:1px solid var(--hairline);background:var(--canvas)}
+  .tl-play{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);cursor:pointer;display:grid;place-items:center}
+  .tl-play .i-play{display:none}
+  .tl-play.paused .i-play{display:block}
+  .tl-play.paused .i-pause{display:none}
+  .tl-t{flex:none;font:500 13px/1 var(--mono);color:var(--muted)}
+  .tl-track{position:relative;flex:1;min-width:0;height:44px;display:flex;align-items:center;--p:0%}
+  .tl-track::before{content:"";position:absolute;left:0;right:0;height:6px;border-radius:3px;background:var(--hairline)}
+  .tl-track::after{content:"";position:absolute;left:0;width:var(--p);height:6px;border-radius:3px;background:var(--accent)}
+  .tl-knob{position:absolute;left:var(--p);width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--text);border:3px solid var(--accent);z-index:1;pointer-events:none}
+  .tl-track input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:2}
+  .tl-track:has(input:focus-visible) .tl-knob{outline:3px solid var(--amber);outline-offset:2px}
+  .tl-clock{flex:none;min-width:64px;padding:8px 10px;border-radius:8px;background:var(--surface);border:1px solid var(--hairline);color:var(--text);font:600 14px/1 var(--mono);text-align:center}
+
+  /* build your plan */
+  .mod .add{margin-top:auto;width:100%}
+  .mod ul{margin-bottom:20px}
+  .mod.on{border-color:var(--accent)}
+  .mod.on .add{background:var(--accent);color:var(--on-accent)}
+  .plan-bar{margin-top:20px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--accent);border-radius:var(--r-card);padding:22px 28px}
+  .plan-bar b{display:block;font:600 20px/1.35 var(--display);color:var(--text)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .chip{padding:6px 12px;border-radius:999px;background:var(--raised);border:1px solid var(--accent);color:var(--text);font:500 14px/1.2 var(--body)}
+  .chips a{font-size:14px;color:var(--accent)}
+  .fld .lab{display:block;font:600 12px/1.3 var(--body);letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+
+  /* guides */
+  .guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .guide{display:flex;flex-direction:column;gap:8px;text-decoration:none;background:var(--surface);border:1px solid var(--hairline);border-radius:var(--r-card);padding:24px 26px;color:var(--text-2)}
+  a.guide:hover{border-color:var(--accent)}
+  .guide.lead{border-color:var(--accent)}
+  .guide.soon{border-style:dashed;border-color:var(--dash)}
+  .guide .mono{font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent)}
+  .guide.soon .mono{color:var(--amber-text)}
+  .guide h3{font-size:21px}
+  .guide p{font-size:15px}
+  .guide small{margin-top:auto;padding-top:8px;font-size:14px;color:var(--muted)}
+  .heads{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 32px;margin-bottom:40px}
+  .heads .head{margin-bottom:0}
+
+  /* about */
+  .about{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:end}
+  .about>*{min-width:0}
+  .about .head{margin-bottom:0}
+  .faces{display:flex;gap:8px;margin:24px 0 20px}
+  .faces span{width:52px;height:52px;border-radius:50%;background:var(--raised);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font:600 19px/1 var(--display)}
+  .faces span:last-child{border-color:var(--amber);color:var(--amber-text)}
+  .about-cards{display:grid;gap:20px}
   /* pricing */
-  .price-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
   .price{background:var(--surface);border:1px solid var(--hairline);border-radius:var(--r-card);padding:28px}
   .price .n{font:500 13px/1 var(--mono);color:var(--accent);margin-bottom:14px;display:block}
   .price h3{font-size:19px;margin-bottom:8px}
@@ -250,9 +317,9 @@
 
   .hero-grid>*,.records>*,.contact>*,.gallery>*,.modules>*{min-width:0}
   @media (max-width:980px){
-    .hero-grid,.records,.contact,.alerts,.label-why,.linked-list{grid-template-columns:1fr}
+    .hero-grid,.records,.contact,.alerts,.label-why,.linked-list,.about{grid-template-columns:1fr}
     .hero-grid{gap:28px}
-    .modules,.price-grid,.why-grid{grid-template-columns:1fr 1fr}
+    .modules,.price-grid,.why-grid,.why-grid.four,.guide-grid{grid-template-columns:1fr 1fr}
     .field-grid,.steps{grid-template-columns:1fr 1fr}
   }
   @media (min-width:1600px){
@@ -275,7 +342,11 @@
     .nav-links a{padding:12px 0}
     .nav-toggle{display:block}
     .nav-cta{display:none}
-    .compare,.modules,.price-grid,.gallery,.field-grid,.steps,.why-grid{grid-template-columns:1fr}
+    .compare,.modules,.price-grid,.gallery,.field-grid,.steps,.why-grid,.why-grid.four,.guide-grid{grid-template-columns:1fr}
+    .tl-t{display:none}
+    .vlabel{font-size:11px;padding:3px 7px}
+    .vlabel span{display:none}
+    .banner .wrap{padding-right:56px;justify-content:flex-start}
     .callout{flex-direction:column;align-items:flex-start}
     .trig{grid-template-columns:1fr}
     .core{flex-direction:column}
@@ -283,7 +354,7 @@
     section{padding:64px 0}
     .brand small{display:none}
   }
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pulse{animation:none;opacity:0}}
 </style>
 <link rel="canonical" href="https://tasmanvesselmanagement.co.nz/">
 <script type="application/ld+json">
@@ -321,16 +392,18 @@
     <a class="brand" href="#top"><img src="assets/tvm-app-icon-small.svg" alt=""><span><b>Tasman Vessel Management</b><small>Powered by blnk</small></span></a>
     <div class="nav-links" id="nav-links">
       <a href="#modules">Modules</a>
-      <a href="#setup">Setup</a>
       <a href="#app">The app</a>
-      <a href="#records">Records</a>
       <a href="#pricing">Pricing</a>
-      <a href="#start">How it starts</a>
+      <a href="audit-check.html">Audit check</a>
       <a href="moss-audit-checklist.html">MOSS checklist</a>
+      <a href="#blnk">About</a>
     </div>
     <a class="btn btn-secondary nav-cta" href="#contact">Register interest</a>
     <button class="nav-toggle" aria-label="Menu" aria-controls="nav-links" aria-expanded="false">☰</button>
   </nav>
+  <div class="banner" id="banner" role="region" aria-label="Notice">
+    <div class="wrap"><span>Now taking pilot operators. Tell us about your fleet.</span><a href="#contact">Register your interest</a><button type="button" aria-label="Close notice"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  </div>
 </header>
 
 <main id="top">
@@ -338,55 +411,50 @@
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="kicker">Powered by blnk · Taking pilot operators</span>
+      <span class="kicker">Powered by blnk</span>
       <h1>Commercial vessel compliance in one app. <em>Pay per module, not per boat.</em></h1>
     </div>
     <div>
-      <p class="lede">Trips and logbooks, maintenance, surveys, drills, crew certificates and audits, kept on the phones your crew already carry. Start with your boats, then use it for any asset you own. We set it up with you to match what you already do, so it's simple enough for crew who've never used a phone.</p>
+      <p class="lede">Trips, maintenance, surveys, drills, crew certificates and audits, on the phones your crew already carry. For your boats, and any other asset you own.</p>
       <div class="ctas">
         <a class="btn btn-primary" href="#contact">Register your interest</a>
-        <a class="btn btn-secondary" href="#modules">See the modules</a>
-      </div>
-      <div class="facts">
-        <div><strong>Per module</strong><span>No charge per boat or per person</span></div>
-        <div><strong>Audit-ready</strong><span>A vessel's records in one PDF</span></div>
-        <div><strong>Simple on deck</strong><span>Set up in your words, with you</span></div>
+        <a class="btn btn-secondary" href="audit-check.html">Are you audit-ready?</a>
       </div>
     </div>
   </div>
-  <div class="wrap" aria-hidden="true">
-    <svg class="route" viewBox="0 0 1180 28" preserveAspectRatio="none" fill="none">
-      <path d="M0 6 H560 C 640 6, 700 22, 1170 22" stroke="#67E8F9" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/>
-      <circle cx="1170" cy="22" r="3.5" fill="#F59E0B"/>
-    </svg>
-  </div>
+  <figure class="wrap" style="margin-top:56px">
+    <div class="shot">
+      <div class="bar"><i></i><i></i><i></i><span>Asset Manager · Fleet map · 3D</span></div>
+      <div class="fleet" id="fleet">
+        <img src="screens/fleet-map.jpg?v=4" alt="The fleet map in 3D over Tasman Bay on LINZ aerial photos, with two example vessels tracing their routes out of Nelson" width="1600" height="900">
+        <svg viewBox="0 0 2576 1449" preserveAspectRatio="none" aria-hidden="true">
+          <polyline data-trail="k" fill="none" stroke="#67E8F9" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
+          <polyline data-trail="v" fill="none" stroke="#F59E0B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
+          <g data-boat="k"><circle class="pulse" r="16" fill="none" stroke="#67E8F9" stroke-width="5"/><polygon points="26,0 -16,-15 -8,0 -16,15" fill="#1F7A99" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></g>
+          <g data-boat="v"><circle class="pulse" r="14" fill="none" stroke="#F59E0B" stroke-width="5"/><polygon points="24,0 -15,-14 -7,0 -15,14" fill="#B45309" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></g>
+        </svg>
+        <div class="vlabel k" data-label="k"><b>Kōtare</b><span>Live · SOG 20.0 kn · COG 320°</span></div>
+        <div class="vlabel v" data-label="v"><b>Tasman Venture</b><span>Live · SOG 1.8 kn · COG 228°</span></div>
+        <div class="map-chip"><i></i>Track playback · example vessels</div>
+      </div>
+      <div class="timeline">
+        <button type="button" class="tl-play" id="tl-play" aria-label="Pause"><svg class="i-pause" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>
+        <span class="tl-t">09:15</span>
+        <div class="tl-track" id="tl-track"><span class="tl-knob"></span><input type="range" min="0" max="1000" value="1000" id="tl-range" aria-label="Timeline, 09:15 to 10:00"></div>
+        <span class="tl-t">10:00</span>
+        <span class="tl-clock" id="tl-clock" aria-live="off">10:00</span>
+      </div>
+    </div>
+    <figcaption><b>Your fleet, live.</b> Every vessel's AIS position, and its track played back on LINZ aerial photos and terrain. Press play or drag the timeline. Example vessels, made up for this page.</figcaption>
+  </figure>
 </section>
 
-<section id="what" class="alt">
-  <div class="wrap">
-    <div class="head">
-      <span class="kicker">What it does</span>
-      <h2>Your vessel compliance, done on the boat</h2>
-      <p>A system to manage commercial vessel compliance that grows with you: from one boat's logbook to every asset you run.</p>
-    </div>
-    <div class="why-grid">
-      <div class="why"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M8.5 13l2.5 2.5 4.5-5"/></svg></span><h3>Maritime compliance</h3><p>Surveys, MOSS audits, radio licences, drills and vessel checks, each with its due date. Anything due soon shows before it lapses.</p></div>
-      <div class="why"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg></span><h3>Audits</h3><p>Pick a vessel and a period: its compliance, faults, maintenance, drills and trips come out as one PDF for your auditor.</p></div>
-      <div class="why"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="11" rx="5.5"/><path d="M8 9.5l2.5 2.5L16 7"/><path d="M12 18v3M8.5 19.5L7 21M15.5 19.5L17 21"/></svg></span><h3>Simple and user friendly</h3><p>Big buttons, plain words and your own checklists. Once it's set up, crew open it and do the next job.</p></div>
-      <div class="why"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="11" r="7"/><path d="M12 7.5V11l2.5 1.5"/><path d="M2 21c1.7 0 1.7-1 3.3-1s1.7 1 3.4 1 1.6-1 3.3-1 1.7 1 3.3 1 1.7-1 3.4-1 1.6 1 3.3 1"/></svg></span><h3>Track sea time</h3><p>Every trip records the skipper, the crew and the time away, so each person's sea time builds up as they work.</p></div>
-      <div class="why"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span><h3>Export anything</h3><p>Assets, trip and maintenance records, safety, staff and food records all export to a spreadsheet whenever you want them. Your records stay yours.</p></div>
-      <div class="why"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 12l9 4 9-4"/><path d="M3 17l9 4 9-4"/></svg></span><h3>Any asset, not just boats</h3><p>Start with your vessels, then add vehicles, trailers, plant, buildings and gear, each with its own checks, faults and maintenance.</p></div>
-    </div>
-    <div class="callout"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><p><strong>Priced per module, not per boat.</strong> We don't charge more for an extra vessel or an extra staff member. You pay only for the functionality you use, so it stays affordable as you grow.</p></div>
-  </div>
-</section>
-
-<section id="problem">
+<section id="problem" class="alt">
   <div class="wrap">
     <div class="head">
       <span class="kicker">The problem</span>
       <h2>The plan is only as good as the binder it sits in</h2>
-      <p>An MTOP is written for the audit, then filed. Day to day, the checks, drills, defects and certificate renewals that keep a vessel in survey live on paper, in someone's head, or in a spreadsheet one person opens.</p>
+      <p>An MTOP is written for the audit, then filed. Day to day, the checks, drills, defects and renewals live on paper, in someone's head, or in one person's spreadsheet.</p>
     </div>
     <div class="compare">
       <div class="paper">
@@ -415,38 +483,39 @@
   </div>
 </section>
 
-<section id="modules" class="alt">
+<section id="modules">
   <div class="wrap">
     <div class="head">
-      <span class="kicker">Modules</span>
+      <span class="kicker">Modules · Build your plan</span>
       <h2>Start with the core. Add what you need.</h2>
-      <p>One app, built in modules. Every operator gets the core. Each module is switched on for your operation when you take it, and off again if you stop needing it. Your crew only see the modules they work in.</p>
+      <p>Everyone gets the core. Add the modules you want to your plan, and switch them off again if you stop needing them.</p>
     </div>
 
     <div class="core">
       <span class="pill cyan">✓ Always included</span>
       <div>
         <h3>The core</h3>
-        <p>Your organisation and its people: everyone's name, contact details and job title, the teams they're in, and what they can see. A Feed for notices to the team, and settings every module shares: locations, suppliers and map drawings. Sign-in by emailed code, so nobody has a password to forget.</p>
+        <p>Your people, teams and what each can see. A Feed for notices, shared settings for locations, suppliers and map drawings, and sign-in by emailed code: no passwords to forget.</p>
       </div>
     </div>
 
     <div class="modules">
-      <div class="mod">
+      <div class="mod" data-card="am">
         <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16h20l-3 4H5z"/><path d="M6 16v-5h8l3 5"/><path d="M10 11V5"/><path d="M10 6l4 3h-4"/></svg></span><span class="pill steel">Module</span></div>
         <h3>Asset Manager</h3>
-        <p>The vessel's logbook and maintenance record, for any asset you run.</p>
+        <p>The logbook and maintenance record, for every vessel and asset.</p>
         <ul>
-          <li>Start a trip: who's in charge, who's going, where from</li>
-          <li>Sea time: each trip's skipper, crew and time away</li>
+          <li>Trips: who's in charge, who's going, where from</li>
+          <li>Sea time for each skipper and crew member</li>
           <li>Faults, maintenance and engine-hour services</li>
           <li>Drills, checks, surveys and compliance dates</li>
-          <li>Audit pack for a period, as a PDF</li>
-          <li>Fleet map with live AIS positions</li>
+          <li>Audit pack for any period, as a PDF</li>
+          <li>Fleet map with live AIS</li>
           <li>QR labels that open the vessel or part</li>
         </ul>
+        <button type="button" class="btn btn-secondary add" data-mod="am" aria-pressed="false">Add to plan</button>
       </div>
-      <div class="mod">
+      <div class="mod" data-card="sf">
         <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg></span><span class="pill steel">Module</span></div>
         <h3>Safety</h3>
         <p>Hazards, risks and incidents, sized for a small operator.</p>
@@ -457,34 +526,35 @@
           <li>JSAs, contractors and their inductions</li>
           <li>Toolbox talks and hazardous substances</li>
         </ul>
+        <button type="button" class="btn btn-secondary add" data-mod="sf" aria-pressed="false">Add to plan</button>
       </div>
-      <div class="mod">
+      <div class="mod" data-card="hr">
         <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17.5 14c2.4 0 4 1.8 4 4.5"/></svg></span><span class="pill steel">Module</span></div>
         <h3>HR</h3>
-        <p>Each staff member from hiring to leaving. The core lists who's in your organisation; HR keeps their records.</p>
+        <p>Each staff member from hiring to leaving.</p>
         <ul>
-          <li>Staff records: employment and personal details</li>
-          <li>Inductions run on a phone and signed</li>
+          <li>Staff records and signed inductions</li>
           <li>Certificates, licences, training and medicals, with what's due</li>
-          <li>Leave, check-ins and performance reviews</li>
+          <li>Leave, check-ins and reviews</li>
           <li>Timesheets: scan in at the door, approve, export for payroll</li>
           <li>Gear issued and returned</li>
           <li>Vacancies, applicants and offers</li>
         </ul>
+        <button type="button" class="btn btn-secondary add" data-mod="hr" aria-pressed="false">Add to plan</button>
       </div>
-      <div class="mod">
+      <div class="mod" data-card="fd">
         <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v3M12 3v3"/></svg></span><span class="pill steel">Module</span></div>
         <h3>Food Compliance</h3>
-        <p>Run a café or galley on your boat? Your food control plan records, on a phone.</p>
+        <p>A café or galley on board? Your food control plan records, on a phone.</p>
         <ul>
           <li>Fridge, cooking, cooling and hot-holding checks</li>
           <li>Cleaning, receiving and allergen records</li>
           <li>Corrective action when a check fails</li>
-          <li>Linked to Asset Manager: a vessel's page shows its food plan and what's due today</li>
-          <li>Audit pack for your verifier, as a PDF</li>
+          <li>A vessel's page shows its food plan and what's due today</li>
         </ul>
+        <button type="button" class="btn btn-secondary add" data-mod="fd" aria-pressed="false">Add to plan</button>
       </div>
-      <div class="mod">
+      <div class="mod" data-card="sc">
         <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7.5 14h2M11 14h2M14.5 14h2"/></svg></span><span class="pill steel">Module</span></div>
         <h3>Schedule</h3>
         <p>Services, departures and their reports.</p>
@@ -493,69 +563,44 @@
           <li>A planner for the week ahead</li>
           <li>Stops picked from your locations</li>
         </ul>
+        <button type="button" class="btn btn-secondary add" data-mod="sc" aria-pressed="false">Add to plan</button>
       </div>
-      <div class="mod">
+      <div class="mod" data-card="ro">
         <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="12" cy="14" r="1.6"/><path d="M9 19c.4-1.6 1.6-2.5 3-2.5s2.6.9 3 2.5"/></svg></span><span class="pill steel">Module · with Schedule</span></div>
         <h3>Roster</h3>
-        <p>Availability and the weekly roster, built on Schedule's departures.</p>
+        <p>Availability and the weekly roster, built on Schedule's departures. Adds Schedule too.</p>
         <ul>
           <li>Staff mark when they can work</li>
           <li>The week's roster in one view</li>
         </ul>
-      </div>
-      <div class="mod also wide-mod">
-        <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg></span><span class="pill steel">Also available</span></div>
-        <h3>For the rest of the business</h3>
-        <p>The same app runs more than boats.</p>
-        <ul>
-          <li>Commerce — products, orders, enquiries and your website</li>
-          <li>Analytics — your website's traffic</li>
-        </ul>
+        <button type="button" class="btn btn-secondary add" data-mod="ro" aria-pressed="false">Add to plan</button>
       </div>
     </div>
+    <div class="plan-bar">
+      <div><span class="kicker" style="margin-bottom:4px">Your plan</span><b id="plan-text">The core + Asset Manager</b></div>
+      <a class="btn btn-primary" href="#contact">Register interest with this plan</a>
+    </div>
+    <p class="note">Also available for the rest of the business: Commerce, for products, orders, enquiries and your website, and Analytics, for your website's traffic.</p>
 
   </div>
 </section>
 
-<section id="scale">
+<section id="scale" class="alt">
   <div class="wrap">
     <div class="head">
-      <span class="kicker">Built for the whole business</span>
+      <span class="kicker">The whole business</span>
       <h2>There's more to the business than the boats</h2>
-      <p>Your operation is the office, the shore crew, the caf&eacute; on board, the bookings, the vehicles and the shed as much as the vessels. TVM runs all of it in one app, with the same people, teams and records across every part.</p>
+      <p>The office, the shore crew, the caf&eacute; on board, the vehicles and the shed: one app, with the same people and records.</p>
     </div>
-    <div class="why-grid">
-      <div class="why"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.2c3 .2 5.5 2.6 5.5 5.8"/></svg></span><h3>Every team, not just the crew</h3><p>Office, shore and sea staff in one place, grouped into your own teams and departments. Each person has one record across the app, and sees only the modules their role needs.</p></div>
-      <div class="why"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></span><h3>The rest of the operation</h3><p>Run a caf&eacute; on board with Food Compliance, departures with Schedule, shifts with Roster, and your shop and enquiries with Commerce.</p></div>
+    <div class="why-grid four">
+      <div class="why"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.2c3 .2 5.5 2.6 5.5 5.8"/></svg></span><h3>Every team</h3><p>Office, shore and sea staff in your own teams. Each person has one record, and sees only the modules their role needs.</p></div>
+      <div class="why"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></span><h3>The rest of the operation</h3><p>The caf&eacute; with Food Compliance, departures with Schedule, shifts with Roster, and your shop with Commerce.</p></div>
       <div class="why"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 12l9 4 9-4"/><path d="M3 17l9 4 9-4"/></svg></span><h3>Every kind of asset</h3><p>Vehicles, trailers, plant, buildings and gear alongside the boats. Marine farms too: map your marine assets as points, lines or areas, with their own formatting and alerts.</p></div>
-      <div class="why"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><h3>Grows without the price creeping</h3><p>Add a vessel, a site or ten more staff and your price stays the same. Switch on another module when the business needs it.</p></div>
-      <div class="why"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3z"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span><h3>One set of records</h3><p>Safety, staff, asset and food records in one place, so an audit, an incident or a new manager doesn't mean searching five systems.</p></div>
-      <div class="why"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></span><h3>Everyone in the loop</h3><p>News for the whole company in the Company Feed, a push when someone mentions you, and alerts to the people who need them.</p></div>
+      <div class="why"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3z"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span><h3>One set of records</h3><p>Modules share what they hold. Enter something once and it counts everywhere, so an audit or a new manager doesn't mean searching five systems.</p></div>
     </div>
-    <div class="linked">
-      <div class="head">
-        <h3>Modules that know each other</h3>
-        <p>These aren't separate apps bolted together. Each module knows what the others hold, so you enter something once and it counts everywhere it matters.</p>
-      </div>
-      <ul class="ticks linked-list"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><h4>HR knows who skippers what</h4><p>Set the certificates a role needs, such as Skipper, and they go onto the list of everyone in that role. The vessel's crew list warns when someone isn't ready for the role they're down for.</p></div></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><h4>Trips build each person's sea time</h4><p>Every trip in Asset Manager adds to the skipper's and crew's sea time on their HR page, by vessel and by role, ready to export for a logbook or testimonial.</p></div></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><h4>Schedule knows who can go</h4><p>When you crew a departure, anyone not ready for the role is flagged before they're picked, and a trip that went with someone not ready says so.</p></div></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><h4>Safety knows your operation</h4><p>A hazard, incident or JSA is logged against the vessel or departure it happened on, picked from the assets that person works with, and shows on that vessel's page.</p></div></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><h4>Food plans sit on the vessel</h4><p>A food plan linked to a vessel shows on its page with what's due today, so the galley's records sit with the boat's.</p></div></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><h4>Alerts go to the right person</h4><p>A certificate running out can alert the person who holds it and whoever looks after their records.</p></div></li></ul>
-    </div>
-    <div class="forecast timesheets">
-      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-      <div><h3>Timesheets, from the door to payroll</h3><p>Print a door code and put it up where people start work. Staff scan it with their phone to start a shift and scan again to finish, with the break taken off automatically; a scan made away from the door is kept and flagged. Scheduled shifts fill themselves in, and hours typed in by hand are marked. Each pay period staff submit, their team leader approves or sends it back, and you export the approved hours, with your payroll codes for each kind of work, as a spreadsheet for payroll.</p></div>
-    </div>
-    <div class="label-why">
-      <div>
-        <h3>Why pay a maritime price for asset management?</h3>
-        <p>Ask what the maritime label is adding. A list of vessels with their jobs, faults and certificates is asset management, and it shouldn't cost more for every boat you add. TVM does that for every asset you own, then adds what is genuinely maritime:</p>
-      </div>
-      <ul class="ticks">
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>MOSS and MTOP checks, surveys and audit packs</span></li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Drills, trips, skippers, crew and sea time</span></li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Crew certificates and licences with renewals</span></li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Live AIS positions and tracks</span></li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Your marine forecast beside your trips</span></li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Night watch for a dark wheelhouse</span></li>
-      </ul>
+    <div class="head" style="margin:56px 0 0">
+      <h2>Why pay a maritime price for asset management?</h2>
+      <p>A list of vessels with their jobs, faults and certificates is asset management, and it shouldn't cost more for every boat you add. TVM does that for every asset you own, then adds what's genuinely maritime.</p>
     </div>
     <figure class="ais">
       <div class="shot">
@@ -563,48 +608,42 @@
         <img src="screens/ais-tracks.jpg" alt="Tasman Bay on aerial photos with three vessels' AIS tracks coloured by speed: Kōtare heading out from Nelson at 20 knots, Tasman Venture working a mussel farm off Māpua, and Tūī back at Kaiteriteri" width="1600" height="900" loading="lazy">
         <div class="ph">Screenshot to come</div>
       </div>
-      <figcaption><b>Live AIS positions and tracks.</b> Each vessel is matched by its MMSI. See where it is now, play back the last 24 hours to 7 days coloured by speed, and see when a vessel was last heard. Example vessels and tracks, made up for this page.</figcaption>
+      <figcaption><b>Tracks, played back.</b> Each vessel matched by its MMSI, with the last 24 hours to 7 days coloured by speed. Your PredictWind or other marine forecast sits on the trips screen beside them. Example vessels, made up for this page.</figcaption>
     </figure>
-    <div class="forecast">
-      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17 9a3.5 3.5 0 0 1 .5 6.97"/><path d="M7 18h10.5"/><path d="M3 21c1.7 0 1.7-1 3.3-1s1.7 1 3.4 1 1.6-1 3.3-1 1.7 1 3.3 1 1.7-1 3.4-1"/></svg></span>
-      <div><h3>Your marine forecast, in the app</h3><p>Paste the link to the forecast you already use, such as PredictWind or a service you subscribe to, and it shows on the trips screen where skippers plan the day. On a phone it opens as a link. Not every service lets its page be shown inside another site, so we check yours with you during setup.</p></div>
-    </div>
   </div>
 </section>
 
-<section id="setup" class="alt">
+<section id="setup">
   <div class="wrap records">
     <div class="head" style="margin-bottom:0">
       <span class="kicker">Set up with you</span>
       <h2>It fits what you already do</h2>
-      <p>Most software makes you change to fit it. We work with you to set the app up around how your operation already runs: your checks, your forms, your roles and your words. Then we bring across what you already have from your current systems, so nothing is lost. Setup is done together, for a fee.</p>
+      <p>We set the app up around how you already run, and bring your records across. Setup is done together, for a fee.</p>
     </div>
     <ul class="ticks">
-      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><h4>Your own forms, throughout the app</h4><p>Vessel checks, trip reports, hazard and incident reports, JSAs, inductions and training checklists all take your own questions.</p></div></li>
-      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><h4>Your words, not ours</h4><p>The checks in your MTOP become step-by-step checklists, named the way your crew already say them.</p></div></li>
-      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><h4>What you have now comes with you</h4><p>We move your records across from spreadsheets, paper logs and other software: vessels, crew, certificates and their due dates. Your history is kept.</p></div></li>
-      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><h4>Then nobody has to think about it</h4><p>Once it's set up, a skipper opens the app and the next job is the big button in front of them.</p></div></li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><h4>Your own forms</h4><p>Vessel checks, trip reports, hazard and incident reports, JSAs, inductions and training checklists all take your own questions.</p></div></li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><h4>Your words, not ours</h4><p>The checks in your MTOP become step-by-step checklists, named the way your crew say them.</p></div></li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><h4>Your history comes with you</h4><p>Vessels, crew, certificates and due dates, moved across from spreadsheets, paper logs and other software.</p></div></li>
     </ul>
   </div>
 </section>
 
-<section id="alerts">
+<section id="alerts" class="alt">
   <div class="wrap">
     <div class="head">
       <span class="kicker">Alerts</span>
       <h2>The right person hears about it before it's a problem</h2>
-      <p>Set up your own alerts: what to watch, who hears about it, how much warning they get, and how it reaches them. Add a message in your own words, and cover the whole operation, one vessel, or one person.</p>
+      <p>Choose what to watch, who hears about it, how much warning they get and how it reaches them.</p>
     </div>
     <div class="alerts">
       <div>
         <h3 class="sub">How alerts reach people</h3>
         <ul class="channels">
-          <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span><div><h4>Push notification</h4><p>On the phone app, as it happens. Tapping it opens the exact job, not a list to search.</p></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span><div><h4>Push notification</h4><p>As it happens. Tapping it opens the exact job.</p></div></li>
           <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></span><div><h4>Email</h4><p>As it happens, to the people or teams you choose.</p></div></li>
-          <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M12 13v4"/></svg></span><div><h4>Daily report</h4><p>One email a day listing what's due soon and overdue.</p></div></li>
-          <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7 14h10M7 17h6"/></svg></span><div><h4>Weekly report</h4><p>The same summary once a week, on the day you pick.</p></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M12 13v4"/></svg></span><div><h4>Daily report</h4><p>One email a day: what's due soon and overdue.</p></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7 14h10M7 17h6"/></svg></span><div><h4>Weekly report</h4><p>The same summary, on the day you pick.</p></div></li>
         </ul>
-        <p class="note">Send to everyone who can see the item, to people or teams you name, or to the person it's about, such as the crew member whose certificate is running out. You set how many days' warning "due soon" gives.</p>
       </div>
       <div>
         <h3 class="sub">What can trigger an alert</h3>
@@ -628,31 +667,23 @@
               <li>A fault is opened</li>
               <li>An incident is logged</li>
               <li>A JSA needs sign-off, or is signed off</li>
-              <li>Work someone is responsible for is finished and signed off</li>
+              <li>Work someone is responsible for is signed off</li>
             </ul>
           </div>
         </div>
-        <p class="note">Also sent automatically: a push for new Feed posts and when someone mentions you, and when the roster is published or cover is needed.</p>
+        <p class="note">Send to people, teams, or the person it's about, such as the crew member whose certificate is running out. Feed posts, mentions and roster changes send a push automatically.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section id="app" class="alt">
+<section id="app">
   <div class="wrap">
     <div class="head">
       <span class="kicker">The app</span>
       <h2>What it looks like</h2>
-      <p>Screens from the app as it is today. The same app runs in a browser at the office and on a phone on deck. Shown with example data: the operator, vessels and crew are made up.</p>
+      <p>Screens from the app today, with made-up example data.</p>
     </div>
-    <figure class="hero-map">
-      <div class="shot">
-        <div class="bar"><i></i><i></i><i></i><span>Asset Manager · Fleet map · 3D</span></div>
-        <img src="screens/fleet-map.jpg?v=3" alt="The fleet map in 3D over Tasman Bay: Tūī at Kaiteriteri, Tasman Venture at Māpua Wharf and Kōtare at Port Nelson, on LINZ aerial photos" width="1600" height="900">
-        <div class="ph">Screenshot to come<br>Asset Manager · Fleet map</div>
-      </div>
-      <figcaption><b>The fleet map, in 3D.</b> Every vessel's live AIS position, on LINZ aerial photos and terrain. Full screen in the app.</figcaption>
-    </figure>
     <div class="gallery">
       <figure>
         <div class="shot">
@@ -660,7 +691,7 @@
           <img src="screens/asset.png?v=2" alt="Kōtare's page: the vessel's photo, open faults and overdue maintenance first, then compliance coming up and recent trips" width="1014" height="1014" loading="lazy">
           <div class="ph">Screenshot to come</div>
         </div>
-        <figcaption><b>A vessel's page.</b> What needs attention first, then what's coming up, then its trips.</figcaption>
+        <figcaption><b>A vessel's page.</b> What needs attention first, then what's coming up.</figcaption>
       </figure>
       <figure>
         <div class="shot">
@@ -668,7 +699,7 @@
           <img src="screens/worklist.png?v=3" alt="The fleet's work list: overdue and due-soon jobs, open faults by urgency, and everything scheduled" width="1014" height="620" loading="lazy">
           <div class="ph">Screenshot to come</div>
         </div>
-        <figcaption><b>The whole fleet's jobs.</b> What needs doing now, every open fault, and what's scheduled next.</figcaption>
+        <figcaption><b>The whole fleet's jobs.</b> What needs doing now, and every open fault.</figcaption>
       </figure>
       <figure>
         <div class="shot">
@@ -684,7 +715,7 @@
           <img src="screens/safety.png?v=3" alt="A mussel barge's risk register: person overboard, entanglement in the lifter, fatigue" width="1024" height="524" loading="lazy">
           <div class="ph">Screenshot to come</div>
         </div>
-        <figcaption><b>A vessel's risk register.</b> Each risk rated with its controls, and due for review.</figcaption>
+        <figcaption><b>A vessel's risk register.</b> Each risk rated, with its controls.</figcaption>
       </figure>
       <figure>
         <div class="shot">
@@ -692,7 +723,7 @@
           <img src="screens/schedule.png?v=3" alt="The Schedule week view: each day's cruises with their status" width="1014" height="652" loading="lazy">
           <div class="ph">Screenshot to come</div>
         </div>
-        <figcaption><b>The week.</b> Every departure, where it leaves from, and whether it's confirmed or done.</figcaption>
+        <figcaption><b>The week.</b> Every departure and whether it's confirmed or done.</figcaption>
       </figure>
       <div class="wide phones">
         <figure>
@@ -714,20 +745,20 @@
   </div>
 </section>
 
-<section>
+<section id="deck" class="alt">
   <div class="wrap">
     <div class="head">
       <span class="kicker">Built for the deck</span>
       <h2>Built for someone who's never used a phone</h2>
-      <p>Wet fingers on deck. A dark wheelhouse on a mussel barge at night. A skipper who'd rather be fishing than filling in forms. Once it's set up, it's obvious what to press.</p>
+      <p>Wet fingers on deck. A dark wheelhouse at night. A skipper who'd rather be fishing than filling in forms. Once it's set up, it's obvious what to press.</p>
     </div>
     <div class="field-grid">
-      <div class="fact"><span class="mono">Tap targets</span><h3>Big enough for wet fingers</h3><p>On a touch screen, every control is at least 56px tall and the main action 64px.</p></div>
-      <div class="fact"><span class="mono">Night watch</span><h3>Dark for the wheelhouse</h3><p>The screen goes dark at dusk and light at dawn, worked out for your home port. Nobody has to find a setting.</p></div>
-      <div class="fact"><span class="mono">No signal</span><h3>Nothing lost offshore</h3><p>A hazard, incident or induction done out of range is kept on the phone and sent once when signal returns.</p></div>
-      <div class="fact"><span class="mono">QR labels</span><h3>Scan, don't search</h3><p>Print a label for a vessel or a part. A phone camera opens it, or starts its trip.</p></div>
-      <div class="fact"><span class="mono">Plain words</span><h3>Says what it means</h3><p>"Due soon · 4 days". "Open fault: bilge pump 2". No jargon, no menus to hunt through.</p></div>
-      <div class="fact"><span class="mono">Any screen</span><h3>Web, mobile and tablet</h3><p>A phone on deck, a tablet in the wheelhouse, a computer in the office. The same app and the same records on each.</p></div>
+      <div class="fact"><span class="mono">Tap targets</span><h3>Big enough for wet fingers</h3><p>Every control at least 56px tall, the main action 64px.</p></div>
+      <div class="fact"><span class="mono">Night watch</span><h3>Dark for the wheelhouse</h3><p>Dark at dusk, light at dawn, worked out for your home port.</p></div>
+      <div class="fact"><span class="mono">No signal</span><h3>Nothing lost offshore</h3><p>Done out of range, kept on the phone, sent when signal returns.</p></div>
+      <div class="fact"><span class="mono">QR labels</span><h3>Scan, don't search</h3><p>A label on a vessel or part opens it, or starts its trip.</p></div>
+      <div class="fact"><span class="mono">Plain words</span><h3>Says what it means</h3><p>"Due soon · 4 days". "Open fault: bilge pump 2". No jargon.</p></div>
+      <div class="fact"><span class="mono">Any screen</span><h3>Web, mobile and tablet</h3><p>Phone on deck, tablet in the wheelhouse, computer in the office. Same records on each.</p></div>
     </div>
     <figure class="daynight">
       <div class="dn-legend" aria-hidden="true"><span class="dn-tag dn-day">Day</span><span class="dn-hint">← drag →</span><span class="dn-tag dn-nt">Night watch</span></div>
@@ -740,23 +771,23 @@
           <input class="dn-range" type="range" min="0" max="100" value="50" aria-label="Slide between day and Night watch">
         </div>
       </div>
-      <figcaption><b>The same vessel, day and night.</b> Drag across to compare. At dusk the app switches to Night watch by itself, so the screen doesn't blind a skipper in a dark wheelhouse.</figcaption>
+      <figcaption><b>The same vessel, day and night.</b> The app switches to Night watch at dusk by itself.</figcaption>
     </figure>
   </div>
 </section>
 
-<section id="records" class="alt">
+<section id="records">
   <div class="wrap records">
     <div>
       <div class="head" style="margin-bottom:28px">
         <span class="kicker">Records</span>
         <h2>Records that stand up at audit</h2>
-        <p>Every check, trip and inspection keeps who did it, when and where, with its photos and paperwork attached.</p>
+        <p>Every check, trip and inspection keeps who did it, when and where, with its photos attached.</p>
       </div>
       <ul class="ticks">
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><h4>An audit pack for any period</h4><p>Pick the dates and the app gathers that period's records. Nothing to assemble by hand.</p></div></li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><h4>History is kept</h4><p>Hazards, incidents and inductions are never deleted. Every export is logged before the file is handed over.</p></div></li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><h4>Going anyway is on record</h4><p>If a trip leaves with someone not ready for their role, the trip keeps who and what they lacked.</p></div></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><h4>An audit pack for any period</h4><p>Pick the dates and the app gathers that period's records as one PDF.</p></div></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><h4>History is kept</h4><p>Hazards, incidents and inductions are never deleted, and every export is logged.</p></div></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><h4>Export anything</h4><p>Every record exports to a spreadsheet whenever you want it. Your records stay yours.</p></div></li>
       </ul>
     </div>
     <div class="docket" aria-label="Example of a completed record">
@@ -779,20 +810,36 @@
   </div>
 </section>
 
+<section id="guides" class="alt">
+  <div class="wrap">
+    <div class="heads">
+      <div class="head">
+        <span class="kicker">Guides and tools</span>
+        <h2>Plain-English help with MOSS</h2>
+        <p>Free checklists and guides, with the rule behind each item.</p>
+      </div>
+    </div>
+    <div class="guide-grid">
+      <a class="guide lead" href="audit-check.html"><span class="mono">Tool · 5 minutes</span><h3>Are you audit-ready?</h3><p>Tick off what you have, see your gaps with the rule behind each, and print or save your list.</p></a>
+      <a class="guide" href="moss-audit-checklist.html"><span class="mono">Guide · MOSS</span><h3>MOSS audit checklist</h3><p>What a MOSS audit looks at, and what to have ready, with the Part 19 rule for each item.</p><small>14 December 2026</small></a>
+      <div class="guide soon"><span class="mono">Guide · MTOP · Coming soon</span><h3>Getting your MTOP ready</h3><p>What goes into a Maritime Transport Operator Plan, and how to keep it current once it is approved.</p></div>
+    </div>
+  </div>
+</section>
+
 <section id="pricing">
   <div class="wrap">
     <div class="head">
       <span class="kicker">Pricing</span>
       <h2>Pay for what you need</h2>
-      <p>No per-vessel or per-seat fees. Your plan is the core plus the modules you take, so adding a boat or a staff member doesn't change what you pay, and a two-boat charter doesn't pay for a fleet's worth of software. Setting it up with you is charged separately.</p>
+      <p>No per-vessel or per-seat fees. You pay for the core and the modules you take, so adding a boat or a staff member changes nothing. Setting it up with you is charged separately.</p>
     </div>
     <div class="price-grid">
-      <div class="price"><span class="n">00</span><h3>Set up together</h3><p>We set the app up around what you already do and bring your existing records across, for a setup fee.</p></div>
-      <div class="price"><span class="n">01</span><h3>Start small</h3><p>Begin with the core and the one module you need most. Most vessel operators start with Asset Manager.</p></div>
-      <div class="price"><span class="n">02</span><h3>Add as you grow</h3><p>Take on Safety, HR, Food Compliance or Schedule when you're ready. Your records and people carry straight across.</p></div>
+      <div class="price"><span class="n">01</span><h3>Start small</h3><p>The core and the one module you need most. Most vessel operators start with Asset Manager.</p></div>
+      <div class="price"><span class="n">02</span><h3>Add as you grow</h3><p>Take on another module when you're ready. Your records and people carry straight across.</p></div>
       <div class="price"><span class="n">03</span><h3>Drop what you don't use</h3><p>A module you stop needing comes off your plan.</p></div>
     </div>
-    <p class="note">Each operator runs on its own server, with its own database: your records are not in a shared pool. Plans and module prices are being set with our first operators; register your interest and we'll talk through yours.</p>
+    <p class="note">Each operator runs on its own server, with its own database: your records are not in a shared pool. Module prices are being set with our first operators.</p>
   </div>
 </section>
 
@@ -803,25 +850,24 @@
       <h2>From first call to your crew using it</h2>
     </div>
     <div class="steps">
-      <div class="step"><span class="mono">01</span><h3>Talk to us</h3><p>Tell us about your vessels, your crew and what you track today.</p></div>
-      <div class="step"><span class="mono">02</span><h3>Choose your modules</h3><p>We set up your own deployment with the core and the modules you need.</p></div>
-      <div class="step"><span class="mono">03</span><h3>Set it up together</h3><p>Your checks, forms, roles and certificates, matched to what you do now, and your records brought across from the systems you use today. We do the setup with you, for a fee.</p></div>
-      <div class="step"><span class="mono">04</span><h3>Trial on deck</h3><p>Your crew use it on real trips before you rely on it, including the skipper who's never used a phone.</p></div>
+      <div class="step"><span class="mono">01</span><h3>Talk to us</h3><p>Your vessels, your crew and what you track today.</p></div>
+      <div class="step"><span class="mono">02</span><h3>Choose your modules</h3><p>Your own deployment, with the core and the modules you need.</p></div>
+      <div class="step"><span class="mono">03</span><h3>Set it up together</h3><p>Your checks, forms, roles and certificates, and your records brought across. Done with you, for a fee.</p></div>
+      <div class="step"><span class="mono">04</span><h3>Trial on deck</h3><p>Your crew use it on real trips before you rely on it.</p></div>
     </div>
   </div>
 </section>
 
 <section id="blnk">
-  <div class="wrap">
+  <div class="wrap about">
     <div class="head">
       <span class="kicker">Powered by blnk</span>
-      <h2>Made for vessel operators, built on blnk</h2>
-      <p>TVM is the <a href="https://blnk.nz" target="_blank" rel="noopener">blnk</a> platform made for vessel operators. The maritime side comes first, ready for MOSS and your MTOP: surveys and audit packs, drills, trips and sea time, crew certificates and licences, live AIS and your marine forecast. Underneath is the same operations app blnk builds for small teams, so the rest of the business runs in it too.</p>
-      <p>Behind it are three people from the same world. AJ and Robbie have 25 years between them in tourism and hospitality. Sam has 18 years on the water and the mountain, in marine tourism, ski patrol and operations, and now works on the regulatory side. Between us we've run the trips, the shifts and the audits, so we build from the work itself, not from a spec. That's what traditional developers can't do: know the job before they write the software.</p>
+      <h2>Built by people who've done the work</h2>
+      <div class="faces" aria-hidden="true"><span>A</span><span>R</span><span>S</span></div>
+      <p>TVM is built on <a href="https://blnk.nz" target="_blank" rel="noopener">blnk</a>, the operations platform for small teams. AJ and Robbie have 25 years between them in tourism and hospitality. Sam has 18 years on the water and the mountain, in marine tourism, ski patrol and operations, and now works on the regulatory side. We've run the trips, the shifts and the audits, so we build from the work itself, not from a spec. That's what traditional developers can't do: know the job before they write the software.</p>
     </div>
-    <div class="why-grid">
-      <div class="why"><h3>No middleman</h3><p>The app, your deployment and your setup come from the people who build it. There's no reseller between you and them.</p></div>
-      <div class="why"><h3>Small business, not enterprise</h3><p>Sized and priced for a small operator: no per-seat licences, no consultants, nothing you don't use.</p></div>
+    <div class="about-cards">
+      <div class="why"><h3>No middleman</h3><p>The app, your deployment and your setup come from the people who build it.</p></div>
       <div class="why"><h3>Privacy and terms</h3><p>blnk's <a href="https://blnk.nz/privacy" target="_blank" rel="noopener">privacy policy</a> and <a href="https://blnk.nz/terms" target="_blank" rel="noopener">terms</a> cover TVM too.</p></div>
     </div>
   </div>
@@ -832,7 +878,7 @@
     <div>
       <span class="kicker">Taking pilot operators</span>
       <h2>Register your interest</h2>
-      <p>The app is built and being tested ahead of its first operators. Tell us about your fleet and we'll be in touch about a pilot and what your modules would cost.</p>
+      <p>The app is built and being tested ahead of its first operators. Tell us about your fleet and we'll talk about a pilot.</p>
       <p style="margin-top:16px">Or email <a href="mailto:info@tasmanvesselmanagement.co.nz">info@tasmanvesselmanagement.co.nz</a></p>
     </div>
     <form class="form" id="interest-form" action="https://formspree.io/f/maejeyev" method="POST">
@@ -840,15 +886,9 @@
       <div class="fld"><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" required></div>
       <div class="fld"><label for="operator">Operator or company</label><input id="operator" name="operator" type="text" autocomplete="organization"></div>
       <div class="fld"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
-      <div class="fld"><label for="interest">Most interested in</label>
-        <select id="interest" name="interest">
-          <option>Asset Manager — vessels, trips and maintenance</option>
-          <option>Safety — hazards, risks and incidents</option>
-          <option>HR — staff records, training, certificates and timesheets</option>
-          <option>Food Compliance — a café or galley on board</option>
-          <option>Schedule and Roster</option>
-          <option>Not sure yet</option>
-        </select>
+      <div class="fld"><span class="lab" id="plan-lab">Your plan</span>
+        <div class="chips" id="plan-chips" aria-labelledby="plan-lab"><span class="chip">The core</span><span class="chip">Asset Manager</span><a href="#modules">Change</a></div>
+        <input type="hidden" name="plan" id="plan-input" value="The core + Asset Manager">
       </div>
       <div class="fld"><label for="msg">Your fleet</label><textarea id="msg" name="message" rows="3" placeholder="How many vessels, what they do, how many crew"></textarea></div>
       <button class="btn btn-primary" type="submit">Register interest</button>
@@ -863,7 +903,7 @@
 <footer>
   <div class="wrap">
     <div>© 2026 Tasman Vessel Management, part of blnk · New Zealand</div>
-    <div class="foot-links"><a href="https://blnk.nz/privacy" target="_blank" rel="noopener">Privacy</a><a href="https://blnk.nz/terms" target="_blank" rel="noopener">Terms</a></div>
+    <div class="foot-links"><a href="audit-check.html">Audit check</a><a href="moss-audit-checklist.html">MOSS checklist</a><a href="https://blnk.nz/privacy" target="_blank" rel="noopener">Privacy</a><a href="https://blnk.nz/terms" target="_blank" rel="noopener">Terms</a></div>
     <a class="powered" href="https://blnk.nz" target="_blank" rel="noopener">Powered by <span class="blnk">b_ blnk</span></a>
   </div>
 </footer>
@@ -895,11 +935,111 @@
       btn.textContent = 'Registered';
       status.textContent = "Thanks. We'll be in touch.";
       form.reset();
+      document.getElementById('plan-input').value = planText();
     } catch {
       btn.disabled = false; btn.textContent = 'Register interest';
       status.innerHTML = 'That did not send. Please email <a href="mailto:info@tasmanvesselmanagement.co.nz">info@tasmanvesselmanagement.co.nz</a>.';
     }
   });
+</script>
+<script>
+// Notice banner: closing it hides it for this browser.
+(function () {
+  var b = document.getElementById('banner');
+  try { if (localStorage.getItem('tvm-banner-closed') === '1') b.hidden = true; } catch (e) {}
+  b.querySelector('button').addEventListener('click', function () {
+    b.hidden = true;
+    try { localStorage.setItem('tvm-banner-closed', '1'); } catch (e) {}
+  });
+})();
+
+// Build your plan: module buttons feed the plan bar and the contact form.
+var plan = { am: true, sf: false, hr: false, fd: false, sc: false, ro: false };
+var NAMES = { am: 'Asset Manager', sf: 'Safety', hr: 'HR', fd: 'Food Compliance', sc: 'Schedule', ro: 'Roster' };
+function chosen() { return ['The core'].concat(Object.keys(NAMES).filter(function (k) { return plan[k]; }).map(function (k) { return NAMES[k]; })); }
+function planText() { return chosen().join(' + '); }
+function drawPlan() {
+  Object.keys(NAMES).forEach(function (k) {
+    var card = document.querySelector('[data-card="' + k + '"]'), btn = card.querySelector('.add');
+    card.classList.toggle('on', plan[k]);
+    btn.textContent = plan[k] ? 'In your plan ✓' : 'Add to plan';
+    btn.setAttribute('aria-pressed', plan[k]);
+  });
+  document.getElementById('plan-text').textContent = planText();
+  document.getElementById('plan-input').value = planText();
+  var chips = document.getElementById('plan-chips');
+  chips.innerHTML = '';
+  chosen().forEach(function (n) { var s = document.createElement('span'); s.className = 'chip'; s.textContent = n; chips.appendChild(s); });
+  var a = document.createElement('a'); a.href = '#modules'; a.textContent = 'Change'; chips.appendChild(a);
+}
+document.querySelectorAll('.add').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var k = btn.dataset.mod;
+    plan[k] = !plan[k];
+    if (k === 'ro' && plan.ro) plan.sc = true;
+    if (k === 'sc' && !plan.sc) plan.ro = false;
+    drawPlan();
+  });
+});
+drawPlan();
+
+// Fleet map: two example vessels play along their tracks, with their labels.
+(function () {
+  var TRACKS = {
+    k: [[1690, 935], [1560, 860], [1400, 770], [1270, 705], [1163, 652]],
+    v: [[1350, 836], [1318, 802], [1290, 784], [1268, 770], [1247, 757]]
+  };
+  var root = document.getElementById('fleet');
+  var playBtn = document.getElementById('tl-play'), range = document.getElementById('tl-range');
+  var track = document.getElementById('tl-track'), clock = document.getElementById('tl-clock');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var t = reduce ? 1 : 0, playing = !reduce, hold = 0, last = 0;
+
+  function along(pts, t) {
+    var seg = [], total = 0, i;
+    for (i = 1; i < pts.length; i++) { var d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(d); total += d; }
+    var left = total * t, out = [pts[0]], x = pts[0][0], y = pts[0][1], a = 0;
+    for (i = 1; i < pts.length; i++) {
+      a = Math.atan2(pts[i][1] - pts[i - 1][1], pts[i][0] - pts[i - 1][0]);
+      if (left >= seg[i - 1]) { out.push(pts[i]); left -= seg[i - 1]; x = pts[i][0]; y = pts[i][1]; continue; }
+      var f = left / seg[i - 1];
+      x = pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * f; y = pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * f;
+      out.push([x, y]); break;
+    }
+    if (out.length === 1) out.push([x + 0.1, y]);
+    return { pts: out.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '), x: x, y: y, a: a * 180 / Math.PI };
+  }
+  function draw() {
+    Object.keys(TRACKS).forEach(function (k) {
+      var r = along(TRACKS[k], t);
+      root.querySelector('[data-trail="' + k + '"]').setAttribute('points', r.pts);
+      root.querySelector('[data-boat="' + k + '"]').setAttribute('transform', 'translate(' + r.x.toFixed(1) + ' ' + r.y.toFixed(1) + ')');
+      root.querySelector('[data-boat="' + k + '"] polygon').setAttribute('transform', 'rotate(' + r.a.toFixed(1) + ')');
+      var lab = root.querySelector('[data-label="' + k + '"]');
+      lab.style.left = (r.x / 25.76) + '%'; lab.style.top = (r.y / 14.49) + '%';
+    });
+    var mins = 9 * 60 + 15 + Math.round(t * 45), hh = Math.floor(mins / 60), mm = mins % 60;
+    clock.textContent = (hh < 10 ? '0' : '') + hh + ':' + (mm < 10 ? '0' : '') + mm;
+    track.style.setProperty('--p', (t * 100) + '%');
+    range.value = Math.round(t * 1000);
+    playBtn.classList.toggle('paused', !playing);
+    playBtn.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+  }
+  function frame(now) {
+    if (playing) {
+      var dt = last ? Math.min(now - last, 100) : 16;
+      if (t >= 1) { hold += dt; if (hold > 1500) { t = 0; hold = 0; } }
+      else t = Math.min(1, t + dt / 10000);
+      draw();
+    }
+    last = now;
+    requestAnimationFrame(frame);
+  }
+  playBtn.addEventListener('click', function () { playing = !playing; if (playing && t >= 1) t = 0; hold = 0; draw(); });
+  range.addEventListener('input', function () { playing = false; t = range.value / 1000; draw(); });
+  draw();
+  requestAnimationFrame(frame);
+})();
 </script>
 <script>
 document.querySelectorAll('.dn').forEach(function (box) {
