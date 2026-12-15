@@ -428,31 +428,6 @@
       <circle cx="1170" cy="22" r="3.5" fill="#F59E0B"/>
     </svg>
   </div>
-  <figure class="wrap" style="margin-top:40px">
-    <div class="shot">
-      <div class="bar"><i></i><i></i><i></i><span>Asset Manager · Fleet map · 3D</span></div>
-      <div class="fleet" id="fleet">
-        <img src="screens/fleet-map.jpg?v=4" alt="The fleet map in 3D over Tasman Bay on LINZ aerial photos, with two example vessels tracing their routes out of Nelson" width="1600" height="900">
-        <svg viewBox="0 0 2576 1449" preserveAspectRatio="none" aria-hidden="true">
-          <polyline data-trail="k" fill="none" stroke="#67E8F9" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
-          <polyline data-trail="v" fill="none" stroke="#F59E0B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
-          <g data-boat="k"><circle class="pulse" r="16" fill="none" stroke="#67E8F9" stroke-width="5"/><polygon points="26,0 -16,-15 -8,0 -16,15" fill="#1F7A99" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></g>
-          <g data-boat="v"><circle class="pulse" r="14" fill="none" stroke="#F59E0B" stroke-width="5"/><polygon points="24,0 -15,-14 -7,0 -15,14" fill="#B45309" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></g>
-        </svg>
-        <div class="vlabel k" data-label="k"><b>Kōtare</b><span>Live · SOG 20.0 kn · COG 320°</span></div>
-        <div class="vlabel v" data-label="v"><b>Tasman Venture</b><span>Live · SOG 1.8 kn · COG 228°</span></div>
-        <div class="map-chip"><i></i>Track playback · example vessels</div>
-      </div>
-      <div class="timeline">
-        <button type="button" class="tl-play" id="tl-play" aria-label="Pause"><svg class="i-pause" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>
-        <span class="tl-t">09:15</span>
-        <div class="tl-track" id="tl-track"><span class="tl-knob"></span><input type="range" min="0" max="1000" value="1000" id="tl-range" aria-label="Timeline, 09:15 to 10:00"></div>
-        <span class="tl-t">10:00</span>
-        <span class="tl-clock" id="tl-clock" aria-live="off">10:00</span>
-      </div>
-    </div>
-    <figcaption><b>Your fleet, live.</b> Every vessel's AIS position, and its track played back on LINZ aerial photos and terrain. Press play or drag the timeline. Example vessels, made up for this page.</figcaption>
-  </figure>
 </section>
 
 <section id="problem" class="alt">
@@ -610,11 +585,28 @@
     </div>
     <figure class="ais">
       <div class="shot">
-        <div class="bar"><i></i><i></i><i></i><span>Asset Manager &middot; Map &middot; Live positions and tracks</span></div>
-        <img src="screens/ais-tracks.jpg" alt="Tasman Bay on aerial photos with three vessels' AIS tracks coloured by speed: Kōtare heading out from Nelson at 20 knots, Tasman Venture working a mussel farm off Māpua, and Tūī back at Kaiteriteri" width="1600" height="900" loading="lazy">
-        <div class="ph">Screenshot to come</div>
+        <div class="bar"><i></i><i></i><i></i><span>Asset Manager · Fleet map · 3D</span></div>
+        <div class="fleet" id="fleet">
+          <img src="screens/fleet-map.jpg?v=4" alt="The fleet map in 3D over Tasman Bay on LINZ aerial photos, with two example vessels tracing their routes out of Nelson" width="1600" height="900">
+          <svg viewBox="0 0 2576 1449" preserveAspectRatio="none" aria-hidden="true">
+            <polyline data-trail="k" fill="none" stroke="#67E8F9" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
+            <polyline data-trail="v" fill="none" stroke="#F59E0B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
+            <g data-boat="k"><circle class="pulse" r="16" fill="none" stroke="#67E8F9" stroke-width="5"/><polygon points="26,0 -16,-15 -8,0 -16,15" fill="#1F7A99" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></g>
+            <g data-boat="v"><circle class="pulse" r="14" fill="none" stroke="#F59E0B" stroke-width="5"/><polygon points="24,0 -15,-14 -7,0 -15,14" fill="#B45309" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></g>
+          </svg>
+          <div class="vlabel k" data-label="k"><b>Kōtare</b><span>Live · SOG 20.0 kn · COG 320°</span></div>
+          <div class="vlabel v" data-label="v"><b>Tasman Venture</b><span>Live · SOG 1.8 kn · COG 228°</span></div>
+          <div class="map-chip"><i></i>Track playback · example vessels</div>
+        </div>
+        <div class="timeline">
+          <button type="button" class="tl-play" id="tl-play" aria-label="Pause"><svg class="i-pause" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>
+          <span class="tl-t">09:15</span>
+          <div class="tl-track" id="tl-track"><span class="tl-knob"></span><input type="range" min="0" max="1000" value="1000" id="tl-range" aria-label="Timeline, 09:15 to 10:00"></div>
+          <span class="tl-t">10:00</span>
+          <span class="tl-clock" id="tl-clock" aria-live="off">10:00</span>
+        </div>
       </div>
-      <figcaption><b>Tracks, played back.</b> Each vessel matched by its MMSI, with the last 24 hours to 7 days coloured by speed. Your PredictWind or other marine forecast sits on the trips screen beside them. Example vessels, made up for this page.</figcaption>
+      <figcaption><b>Your fleet, live.</b> Every vessel's AIS position, matched by its MMSI, with its track played back on LINZ aerial photos and terrain. Press play or drag the timeline. Your PredictWind or other marine forecast sits on the trips screen beside them. Example vessels, made up for this page.</figcaption>
     </figure>
   </div>
 </section>
@@ -992,14 +984,14 @@ drawPlan();
 // Fleet map: two example vessels play along their tracks, with their labels.
 (function () {
   var TRACKS = {
-    k: [[1690, 935], [1560, 860], [1400, 770], [1270, 705], [1163, 652]],
+    k: [[1646, 948], [1632, 960], [1617, 962], [1602, 955], [1582, 935], [1400, 770], [1270, 705], [1163, 652]],
     v: [[1350, 836], [1318, 802], [1290, 784], [1268, 770], [1247, 757]]
   };
   var root = document.getElementById('fleet');
   var playBtn = document.getElementById('tl-play'), range = document.getElementById('tl-range');
   var track = document.getElementById('tl-track'), clock = document.getElementById('tl-clock');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var t = reduce ? 1 : 0, playing = !reduce, hold = 0, last = 0;
+  var t = reduce ? 1 : 0, playing = false, hold = 0, last = 0;
 
   function along(pts, t) {
     var seg = [], total = 0, i;
@@ -1045,6 +1037,14 @@ drawPlan();
   range.addEventListener('input', function () { playing = false; t = range.value / 1000; draw(); });
   draw();
   requestAnimationFrame(frame);
+  if (!reduce) {
+    if ('IntersectionObserver' in window) {
+      var seen = new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting) { seen.disconnect(); t = 0; playing = true; draw(); }
+      }, { threshold: 0.4 });
+      seen.observe(root);
+    } else { playing = true; }
+  }
 })();
 </script>
 <script>
