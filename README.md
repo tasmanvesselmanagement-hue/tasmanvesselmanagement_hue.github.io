@@ -20,7 +20,7 @@ Plain HTML, CSS and a little JavaScript. No build step and no dependencies: open
 
 All in `index.html`, no server needed:
 
-- **Fleet map playback** (hero): two example vessels move along fixed tracks over `screens/fleet-map.jpg`, with play/pause and a draggable timeline. Track points are in SVG units of a 2576×1449 viewBox over the image. Visitors who prefer reduced motion get the finished tracks.
+- **Fleet map playback** (The whole business section): two example vessels move along fixed tracks over `screens/fleet-map.jpg`, with play/pause and a draggable timeline. It starts playing when it scrolls into view. Track points are in SVG units of a 2576×1449 viewBox over the image. Visitors who prefer reduced motion get the finished tracks.
 - **Build your plan** (Modules): "Add to plan" on each module. Roster adds Schedule; removing Schedule removes Roster. The plan fills the bar under the modules and the contact form.
 - **Notice banner**: closing it is remembered per browser (`tvm-banner-closed` in localStorage).
 - **Day / Night watch slider** (Built for the deck).
