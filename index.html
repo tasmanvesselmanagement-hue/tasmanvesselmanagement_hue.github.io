@@ -983,9 +983,30 @@ drawPlan();
 
 // Fleet map: two example vessels play along their tracks, with their labels.
 (function () {
+  // Waypoints: [x, y] in the map's 2576x1449 SVG units, f = fraction of the
+  // timeline when the vessel is there, sog (knots) and cog (degrees true) at
+  // that point. Position, speed and course are interpolated between them.
   var TRACKS = {
-    k: [[1646, 948], [1632, 960], [1617, 962], [1602, 955], [1582, 935], [1400, 770], [1270, 705], [1163, 652]],
-    v: [[1350, 836], [1318, 802], [1290, 784], [1268, 770], [1247, 757]]
+    // Kotare: out of Port Nelson through the harbour entrance, then 20 kn north-west.
+    k: [
+      { p: [1646, 948], f: 0,     sog: 5.0,  cog: 232 },
+      { p: [1632, 960], f: 0.052, sog: 5.6,  cog: 248 },
+      { p: [1617, 962], f: 0.094, sog: 6.0,  cog: 268 },
+      { p: [1602, 955], f: 0.141, sog: 7.5,  cog: 291 },
+      { p: [1582, 935], f: 0.22,  sog: 12.0, cog: 312 },
+      { p: [1400, 770], f: 0.596, sog: 20.3, cog: 318 },
+      { p: [1270, 705], f: 0.818, sog: 19.7, cog: 323 },
+      { p: [1163, 652], f: 1,     sog: 20.0, cog: 320 }
+    ],
+    // Tasman Venture: in transit to the farm, then slows and turns to work it.
+    v: [
+      { p: [1350, 836], f: 0,     sog: 6.8, cog: 317 },
+      { p: [1318, 802], f: 0.291, sog: 7.2, cog: 310 },
+      { p: [1290, 784], f: 0.499, sog: 7.0, cog: 303 },
+      { p: [1268, 770], f: 0.661, sog: 5.5, cog: 312 },
+      { p: [1255, 752], f: 0.8,   sog: 2.4, cog: 270 },
+      { p: [1247, 757], f: 1,     sog: 1.8, cog: 228 }
+    ]
   };
   var root = document.getElementById('fleet');
   var playBtn = document.getElementById('tl-play'), range = document.getElementById('tl-range');
@@ -993,19 +1014,18 @@ drawPlan();
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var t = reduce ? 1 : 0, playing = false, hold = 0, last = 0;
 
-  function along(pts, t) {
-    var seg = [], total = 0, i;
-    for (i = 1; i < pts.length; i++) { var d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(d); total += d; }
-    var left = total * t, out = [pts[0]], x = pts[0][0], y = pts[0][1], a = 0;
-    for (i = 1; i < pts.length; i++) {
-      a = Math.atan2(pts[i][1] - pts[i - 1][1], pts[i][0] - pts[i - 1][0]);
-      if (left >= seg[i - 1]) { out.push(pts[i]); left -= seg[i - 1]; x = pts[i][0]; y = pts[i][1]; continue; }
-      var f = left / seg[i - 1];
-      x = pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * f; y = pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * f;
-      out.push([x, y]); break;
-    }
-    if (out.length === 1) out.push([x + 0.1, y]);
-    return { pts: out.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '), x: x, y: y, a: a * 180 / Math.PI };
+  function along(w, t) {
+    var out = [w[0].p], i = 1;
+    while (i < w.length - 1 && t >= w[i].f) { out.push(w[i].p); i++; }
+    var a = w[i - 1], b = w[i], f = Math.max(0, Math.min(1, (t - a.f) / (b.f - a.f)));
+    var x = a.p[0] + (b.p[0] - a.p[0]) * f, y = a.p[1] + (b.p[1] - a.p[1]) * f;
+    out.push([x, y]);
+    var turn = ((b.cog - a.cog + 540) % 360) - 180;
+    return {
+      pts: out.map(function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' '),
+      x: x, y: y, a: Math.atan2(b.p[1] - a.p[1], b.p[0] - a.p[0]) * 180 / Math.PI,
+      sog: a.sog + (b.sog - a.sog) * f, cog: (a.cog + turn * f + 360) % 360
+    };
   }
   function draw() {
     Object.keys(TRACKS).forEach(function (k) {
@@ -1015,6 +1035,7 @@ drawPlan();
       root.querySelector('[data-boat="' + k + '"] polygon').setAttribute('transform', 'rotate(' + r.a.toFixed(1) + ')');
       var lab = root.querySelector('[data-label="' + k + '"]');
       lab.style.left = (r.x / 25.76) + '%'; lab.style.top = (r.y / 14.49) + '%';
+      lab.querySelector('span').textContent = 'Live · SOG ' + r.sog.toFixed(1) + ' kn · COG ' + Math.round(r.cog) + '°';
     });
     var mins = 9 * 60 + 15 + Math.round(t * 45), hh = Math.floor(mins / 60), mm = mins % 60;
     clock.textContent = (hh < 10 ? '0' : '') + hh + ':' + (mm < 10 ? '0' : '') + mm;
